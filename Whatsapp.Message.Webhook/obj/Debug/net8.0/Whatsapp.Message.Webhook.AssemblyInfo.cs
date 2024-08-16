@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Whatsapp.Message.Webhook")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+862b376baf44aeb0a7e207572f896371385f8de0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9a8db75aa44443e2e3e751cbf72a37c01c4fd40f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Whatsapp.Message.Webhook")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Whatsapp.Message.Webhook")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
