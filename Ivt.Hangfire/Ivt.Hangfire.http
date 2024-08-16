@@ -1,0 +1,6 @@
+@Ivt.Hangfire_HostAddress = http://localhost:5004
+
+GET {{Ivt.Hangfire_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

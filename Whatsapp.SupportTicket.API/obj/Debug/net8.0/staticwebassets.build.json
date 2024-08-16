@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "1UKN8xIdV107eDOD264CBICrx+TAdXXWibjp6dTuGoE=",
+  "Source": "Whatsapp.SupportTicket.API",
+  "BasePath": "_content/Whatsapp.SupportTicket.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

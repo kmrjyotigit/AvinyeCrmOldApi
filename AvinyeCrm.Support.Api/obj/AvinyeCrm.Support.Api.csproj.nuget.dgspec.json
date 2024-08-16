@@ -1,0 +1,390 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/AvinyeCrm.Support.Api.csproj": {}
+  },
+  "projects": {
+    "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/AvinyeCrm.Support.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/AvinyeCrm.Support.Api.csproj",
+        "projectName": "AvinyeCrm.Support.Api",
+        "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/AvinyeCrm.Support.Api.csproj",
+        "packagesPath": "/Users/kmrjyoti/.nuget/packages/",
+        "outputPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/kmrjyoti/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/AvinyeCrm.Support.Application.csproj": {
+                "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/AvinyeCrm.Support.Application.csproj"
+              },
+              "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/AvinyeCrm.Support.Persistance.csproj": {
+                "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/AvinyeCrm.Support.Persistance.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Asp.Versioning.Mvc.ApiExplorer": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "AspNetCoreRateLimit": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            },
+            "Exceptionless.AspNetCore": {
+              "target": "Package",
+              "version": "[6.0.4, )"
+            },
+            "LazyCache.AspNetCore": {
+              "target": "Package",
+              "version": "[2.4.0, )"
+            },
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.2.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.2, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.2, )"
+            },
+            "NWebsec.AspNetCore.Core": {
+              "target": "Package",
+              "version": "[3.0.1, )"
+            },
+            "NWebsec.AspNetCore.Middleware": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            },
+            "Sentry.AspNetCore": {
+              "target": "Package",
+              "version": "[4.8.1, )"
+            },
+            "Serilog": {
+              "target": "Package",
+              "version": "[3.1.1, )"
+            },
+            "Serilog.AspNetCore": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Serilog.Enrichers.Environment": {
+              "target": "Package",
+              "version": "[2.3.0, )"
+            },
+            "Serilog.Enrichers.Process": {
+              "target": "Package",
+              "version": "[2.0.2, )"
+            },
+            "Serilog.Enrichers.Thread": {
+              "target": "Package",
+              "version": "[3.1.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.5.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/AvinyeCrm.Support.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/AvinyeCrm.Support.Application.csproj",
+        "projectName": "AvinyeCrm.Support.Application",
+        "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/AvinyeCrm.Support.Application.csproj",
+        "packagesPath": "/Users/kmrjyoti/.nuget/packages/",
+        "outputPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/kmrjyoti/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Domain/AvinyeCrm.Support.Domain.csproj": {
+                "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Domain/AvinyeCrm.Support.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "AutoMapper": {
+              "target": "Package",
+              "version": "[13.0.1, )"
+            },
+            "Exceptionless": {
+              "target": "Package",
+              "version": "[6.0.4, )"
+            },
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[11.9.0, )"
+            },
+            "FluentValidation.DependencyInjectionExtensions": {
+              "target": "Package",
+              "version": "[11.9.0, )"
+            },
+            "HashidsCore.NET": {
+              "target": "Package",
+              "version": "[1.0.0, )"
+            },
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.2.0, )"
+            },
+            "Mediator.Abstractions": {
+              "target": "Package",
+              "version": "[2.1.7, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.2, )"
+            },
+            "Microsoft.Extensions.Caching.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Diagnostics.HealthChecks": {
+              "target": "Package",
+              "version": "[8.0.2, )"
+            },
+            "MongoDB.Driver": {
+              "target": "Package",
+              "version": "[2.24.0, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
+            },
+            "Sentry": {
+              "target": "Package",
+              "version": "[4.8.1, )"
+            },
+            "moment.net": {
+              "target": "Package",
+              "version": "[1.3.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Domain/AvinyeCrm.Support.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Domain/AvinyeCrm.Support.Domain.csproj",
+        "projectName": "AvinyeCrm.Support.Domain",
+        "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Domain/AvinyeCrm.Support.Domain.csproj",
+        "packagesPath": "/Users/kmrjyoti/.nuget/packages/",
+        "outputPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/kmrjyoti/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "MongoDB.Bson": {
+              "target": "Package",
+              "version": "[2.24.0, )"
+            },
+            "NodaTime": {
+              "target": "Package",
+              "version": "[3.1.11, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/AvinyeCrm.Support.Persistance.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/AvinyeCrm.Support.Persistance.csproj",
+        "projectName": "AvinyeCrm.Support.Persistance",
+        "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/AvinyeCrm.Support.Persistance.csproj",
+        "packagesPath": "/Users/kmrjyoti/.nuget/packages/",
+        "outputPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/kmrjyoti/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/AvinyeCrm.Support.Application.csproj": {
+                "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/AvinyeCrm.Support.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

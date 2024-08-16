@@ -1,0 +1,6 @@
+@AvinyeCrm_HostAddress = http://localhost:5087
+
+GET {{AvinyeCrm_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

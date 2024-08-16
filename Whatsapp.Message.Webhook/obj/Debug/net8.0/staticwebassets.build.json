@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "nSmJEAShod4ifHnHyZhEJFfj+yVORAnuul3CbnxQ6V0=",
+  "Source": "Whatsapp.Message.Webhook",
+  "BasePath": "_content/Whatsapp.Message.Webhook",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

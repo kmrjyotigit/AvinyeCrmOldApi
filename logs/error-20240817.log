@@ -1,0 +1,15 @@
+[2024-08-17 00:34:44:055 +05:30 Now listening on: "https://localhost:7107"
+[2024-08-17 00:34:44:075 +05:30 Now listening on: "http://localhost:5077"
+[2024-08-17 00:34:44:076 +05:30 Application started. Press Ctrl+C to shut down.
+[2024-08-17 00:34:44:076 +05:30 Hosting environment: "Development"
+[2024-08-17 00:34:44:076 +05:30 Content root path: "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api"
+[2024-08-17 00:34:44:306 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/index.html""" - null null
+[2024-08-17 00:34:44:320 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-17 00:34:44:395 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/index.html""" - 200 null "text/html;charset=utf-8" 91.0828ms
+[2024-08-17 00:34:44:479 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/v1/swagger.json""" - null null
+[2024-08-17 00:34:44:480 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-17 00:34:44:623 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/v1/swagger.json""" - 200 null "application/json;charset=utf-8" 143.548ms
+[2024-08-17 00:35:54:754 +05:30 Application is shutting down...
+[2024-08-17 00:35:54:781 +05:30 Disposing the Hub.
+[2024-08-17 00:35:54:965 +05:30 AppDomain process exited: Disposing SDK.
+[2024-08-17 00:35:54:965 +05:30 Disposing the Hub.

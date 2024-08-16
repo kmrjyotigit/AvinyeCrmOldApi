@@ -1,0 +1,6 @@
+@Whatsapp.Message.Webhook_HostAddress = http://localhost:5116
+
+GET {{Whatsapp.Message.Webhook_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

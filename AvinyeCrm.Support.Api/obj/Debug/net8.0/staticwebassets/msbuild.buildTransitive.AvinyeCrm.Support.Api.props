@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../buildMultiTargeting/AvinyeCrm.Support.Api.props" />
+</Project>

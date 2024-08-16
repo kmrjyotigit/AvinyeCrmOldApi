@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "QVhgt8tRF0wOVHVtliRVdlPfFUKljTmeV3MBjwM3zcc=",
+  "Source": "Whatsapp.MessageService.API",
+  "BasePath": "_content/Whatsapp.MessageService.API",
+  "Mode": "Default",
+  "ManifestType": "Publish",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

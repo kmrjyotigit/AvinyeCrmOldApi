@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/Whatsapp.SupportTicket.API.props" />
+</Project>

@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "Ux9QtV50/p4GJaPNH22Gtgchi88jUjE56K07239euHwgPTFISl4N/ByJRbTtXbpit0XyKHoHcMc8DbJTfgOlew==",
+  "success": true,
+  "projectFilePath": "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Domain/AvinyeCrm.Support.Domain.csproj",
+  "expectedPackageFiles": [
+    "/Users/kmrjyoti/.nuget/packages/mongodb.bson/2.24.0/mongodb.bson.2.24.0.nupkg.sha512",
+    "/Users/kmrjyoti/.nuget/packages/nodatime/3.1.11/nodatime.3.1.11.nupkg.sha512",
+    "/Users/kmrjyoti/.nuget/packages/system.memory/4.5.5/system.memory.4.5.5.nupkg.sha512",
+    "/Users/kmrjyoti/.nuget/packages/system.runtime.compilerservices.unsafe/5.0.0/system.runtime.compilerservices.unsafe.5.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

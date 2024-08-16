@@ -1,0 +1,838 @@
+[2024-08-03 11:52:16:913 +05:30 Application is shutting down...
+[2024-08-03 11:52:16:936 +05:30 Disposing the Hub.
+[2024-08-03 11:52:17:124 +05:30 AppDomain process exited: Disposing SDK.
+[2024-08-03 11:52:17:124 +05:30 Disposing the Hub.
+[2024-08-03 13:38:30:374 +05:30 Now listening on: "https://localhost:7107"
+[2024-08-03 13:38:30:396 +05:30 Now listening on: "http://localhost:5077"
+[2024-08-03 13:38:30:397 +05:30 Application started. Press Ctrl+C to shut down.
+[2024-08-03 13:38:30:398 +05:30 Hosting environment: "Development"
+[2024-08-03 13:38:30:398 +05:30 Content root path: "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api"
+[2024-08-03 13:38:30:617 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/index.html""" - null null
+[2024-08-03 13:38:30:623 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:38:30:664 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/index.html""" - 200 null "text/html;charset=utf-8" 49.319ms
+[2024-08-03 13:38:30:666 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui.css""" - null null
+[2024-08-03 13:38:30:666 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui-bundle.js""" - null null
+[2024-08-03 13:38:30:666 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui-standalone-preset.js""" - null null
+[2024-08-03 13:38:30:666 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:38:30:666 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:38:30:667 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:38:30:679 +05:30 Sending file. Request path: '"/swagger-ui-bundle.js"'. Physical path: '"N/A"'
+[2024-08-03 13:38:30:679 +05:30 Sending file. Request path: '"/swagger-ui-standalone-preset.js"'. Physical path: '"N/A"'
+[2024-08-03 13:38:30:679 +05:30 Sending file. Request path: '"/swagger-ui.css"'. Physical path: '"N/A"'
+[2024-08-03 13:38:30:679 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui-bundle.js""" - 200 1061536 "text/javascript" 13.2589ms
+[2024-08-03 13:38:30:679 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui.css""" - 200 144929 "text/css" 13.4295ms
+[2024-08-03 13:38:30:679 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui-standalone-preset.js""" - 200 312163 "text/javascript" 13.0876ms
+[2024-08-03 13:38:30:741 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/v1/swagger.json""" - null null
+[2024-08-03 13:38:30:742 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:38:30:822 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/v1/swagger.json""" - 200 null "application/json;charset=utf-8" 81.3759ms
+[2024-08-03 13:42:29:451 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/UserLogin""" - null null
+[2024-08-03 13:42:29:454 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:42:29:532 +05:30 CORS policy execution successful.
+[2024-08-03 13:42:29:533 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/UserLogin""" - 204 null null 83.7729ms
+[2024-08-03 13:42:29:535 +05:30 Request starting "HTTP/2" "POST" "https"://"localhost:7107""""/api/v1/UserLogin""" - "application/json" 250
+[2024-08-03 13:42:29:535 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:42:29:536 +05:30 CORS policy execution successful.
+[2024-08-03 13:42:29:550 +05:30 Started transaction with span ID '"b8b6125924a4d688"' and trace ID '"6064e0e397024b4bb6d250f3c74ced59"'.
+[2024-08-03 13:42:29:551 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:42:29:562 +05:30 Route matched with "{action = \"PostUserLogin\", controller = \"SystemUser\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] PostUserLogin(AvinyeCrm.Support.Application.Features.Management.UserMaster.Queries.login.UserLoginQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:42:29:582 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:43:06:663 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 37078.5229ms.
+[2024-08-03 13:43:06:670 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.UserSessionDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:43:06:678 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)" in 37113.3125ms
+[2024-08-03 13:43:06:679 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:06:690 +05:30 Capturing transaction.
+[2024-08-03 13:43:06:712 +05:30 Envelope queued up: '"16f5b7bcb2fc4030adbfaa622cc8e703"'
+[2024-08-03 13:43:06:715 +05:30 Request finished "HTTP/2" "POST" "https"://"localhost:7107""""/api/v1/UserLogin""" - 200 null "application/json; charset=utf-8" 37179.8577ms
+[2024-08-03 13:43:06:844 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=5a011401-58c4-4619-b119-86fe3ea4734f" - null null
+[2024-08-03 13:43:06:845 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:06:849 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=5a011401-58c4-4619-b119-86fe3ea4734f" - null null
+[2024-08-03 13:43:06:849 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:06:850 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:06:850 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=5a011401-58c4-4619-b119-86fe3ea4734f" - 204 null null 5.7213ms
+[2024-08-03 13:43:06:850 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:06:851 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=5a011401-58c4-4619-b119-86fe3ea4734f" - 204 null null 1.87ms
+[2024-08-03 13:43:06:852 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=5a011401-58c4-4619-b119-86fe3ea4734f" - "application/json" null
+[2024-08-03 13:43:06:852 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:06:853 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:06:853 +05:30 Started transaction with span ID '"e8b267ddd0e86d6a"' and trace ID '"d0ec8a7ddcf44e728d16cd1bb3218058"'.
+[2024-08-03 13:43:06:854 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:06:858 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:43:06:862 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:43:06:949 +05:30 "HttpTransport": Envelope '"16f5b7bcb2fc4030adbfaa622cc8e703"' successfully sent.
+[2024-08-03 13:43:07:011 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=5a011401-58c4-4619-b119-86fe3ea4734f" - "application/json" null
+[2024-08-03 13:43:07:011 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:07:011 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:07:011 +05:30 Started transaction with span ID '"594ad5f648bbd184"' and trace ID '"26d7bddead2243a7af3a174c01117ffa"'.
+[2024-08-03 13:43:07:011 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:07:012 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:43:07:012 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:43:07:135 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 271.8925ms.
+[2024-08-03 13:43:07:135 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:43:07:140 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 281.9048ms
+[2024-08-03 13:43:07:140 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:07:141 +05:30 Capturing transaction.
+[2024-08-03 13:43:07:141 +05:30 Failed to extract body.
+System.IO.IOException: The client reset the request stream.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.WebUtilities.FileBufferingReadStream.ReadAsync(Memory`1 buffer, CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadToEndAsyncInternal(CancellationToken cancellationToken)
+   at Sentry.Extensibility.DefaultRequestPayloadExtractor.DoExtractPayLoad(IHttpRequest request)
+   at Sentry.Extensibility.BaseRequestPayloadExtractor.ExtractPayload(IHttpRequest request)
+   at Sentry.Extensibility.RequestBodyExtractionDispatcher.ExtractPayload(IHttpRequest request)
+   at Sentry.AspNetCore.ScopeExtensions.SetBody(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+   at Sentry.AspNetCore.ScopeExtensions.Populate(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+[2024-08-03 13:43:07:149 +05:30 Envelope queued up: '"87652a6b377b4e3fb67f9b2885f72c71"'
+[2024-08-03 13:43:07:149 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=5a011401-58c4-4619-b119-86fe3ea4734f" - 499 null "application/json; charset=utf-8" 297.3388ms
+[2024-08-03 13:43:07:305 +05:30 "HttpTransport": Envelope '"87652a6b377b4e3fb67f9b2885f72c71"' successfully sent.
+[2024-08-03 13:43:07:322 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 310.2907ms.
+[2024-08-03 13:43:07:323 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:43:07:323 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 311.5924ms
+[2024-08-03 13:43:07:323 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:07:324 +05:30 Capturing transaction.
+[2024-08-03 13:43:07:324 +05:30 Failed to extract body.
+System.IO.IOException: The client reset the request stream.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.WebUtilities.FileBufferingReadStream.ReadAsync(Memory`1 buffer, CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadToEndAsyncInternal(CancellationToken cancellationToken)
+   at Sentry.Extensibility.DefaultRequestPayloadExtractor.DoExtractPayLoad(IHttpRequest request)
+   at Sentry.Extensibility.BaseRequestPayloadExtractor.ExtractPayload(IHttpRequest request)
+   at Sentry.Extensibility.RequestBodyExtractionDispatcher.ExtractPayload(IHttpRequest request)
+   at Sentry.AspNetCore.ScopeExtensions.SetBody(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+   at Sentry.AspNetCore.ScopeExtensions.Populate(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+[2024-08-03 13:43:07:325 +05:30 Envelope queued up: '"57c520bbc06b4fccb76b56f2800d2dea"'
+[2024-08-03 13:43:07:325 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=5a011401-58c4-4619-b119-86fe3ea4734f" - 499 null "application/json; charset=utf-8" 314.8206ms
+[2024-08-03 13:43:07:484 +05:30 "HttpTransport": Envelope '"57c520bbc06b4fccb76b56f2800d2dea"' successfully sent.
+[2024-08-03 13:43:26:529 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/UserLogin""" - null null
+[2024-08-03 13:43:26:530 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:26:531 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:26:531 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/UserLogin""" - 204 null null 2.5156ms
+[2024-08-03 13:43:26:532 +05:30 Request starting "HTTP/2" "POST" "https"://"localhost:7107""""/api/v1/UserLogin""" - "application/json" 250
+[2024-08-03 13:43:26:533 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:26:533 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:26:533 +05:30 Started transaction with span ID '"99da2301fa9f780b"' and trace ID '"e10193a44d2c41f796414425266679e8"'.
+[2024-08-03 13:43:26:533 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:26:533 +05:30 Route matched with "{action = \"PostUserLogin\", controller = \"SystemUser\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] PostUserLogin(AvinyeCrm.Support.Application.Features.Management.UserMaster.Queries.login.UserLoginQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:43:26:534 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:43:26:606 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 71.5497ms.
+[2024-08-03 13:43:26:607 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.UserSessionDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:43:26:607 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)" in 73.4703ms
+[2024-08-03 13:43:26:607 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.SystemSettings.SystemUserController.PostUserLogin (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:26:608 +05:30 Capturing transaction.
+[2024-08-03 13:43:26:610 +05:30 Envelope queued up: '"89f7d2517e46490a894d82befe6e5c2a"'
+[2024-08-03 13:43:26:610 +05:30 Request finished "HTTP/2" "POST" "https"://"localhost:7107""""/api/v1/UserLogin""" - 200 null "application/json; charset=utf-8" 78.2316ms
+[2024-08-03 13:43:26:708 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - null null
+[2024-08-03 13:43:26:708 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:26:708 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:26:708 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - 204 null null 1.1159ms
+[2024-08-03 13:43:26:710 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - "application/json" null
+[2024-08-03 13:43:26:710 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:26:711 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:26:711 +05:30 Started transaction with span ID '"28734bb7d1d3a6ab"' and trace ID '"0c065bf8b640421ba1b02510cd674a81"'.
+[2024-08-03 13:43:26:711 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:26:711 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:43:26:712 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:43:26:770 +05:30 "HttpTransport": Envelope '"89f7d2517e46490a894d82befe6e5c2a"' successfully sent.
+[2024-08-03 13:43:26:955 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 243.0898ms.
+[2024-08-03 13:43:26:956 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:43:26:956 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 245.0364ms
+[2024-08-03 13:43:26:956 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:26:957 +05:30 Capturing transaction.
+[2024-08-03 13:43:26:957 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - "application/json" null
+[2024-08-03 13:43:26:958 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:26:958 +05:30 Envelope queued up: '"abe7a570fa1d4e01a161c8b51ff07d05"'
+[2024-08-03 13:43:26:958 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - 200 null "application/json; charset=utf-8" 247.8249ms
+[2024-08-03 13:43:26:958 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:26:958 +05:30 Started transaction with span ID '"b23ce58b11a9a464"' and trace ID '"018282265f3c4a82a2687e1af6405277"'.
+[2024-08-03 13:43:26:958 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:26:959 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:43:26:959 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:43:27:117 +05:30 "HttpTransport": Envelope '"abe7a570fa1d4e01a161c8b51ff07d05"' successfully sent.
+[2024-08-03 13:43:27:184 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 225.026ms.
+[2024-08-03 13:43:27:185 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:43:27:185 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 226.3153ms
+[2024-08-03 13:43:27:185 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:27:185 +05:30 Capturing transaction.
+[2024-08-03 13:43:27:186 +05:30 Envelope queued up: '"252597ad97be4ddc90d2285990d17756"'
+[2024-08-03 13:43:27:186 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - 200 null "application/json; charset=utf-8" 229.2599ms
+[2024-08-03 13:43:27:343 +05:30 "HttpTransport": Envelope '"252597ad97be4ddc90d2285990d17756"' successfully sent.
+[2024-08-03 13:43:28:953 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:43:28:953 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:28:954 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:28:955 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 1.894ms
+[2024-08-03 13:43:28:956 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:43:28:956 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:43:28:957 +05:30 CORS policy execution successful.
+[2024-08-03 13:43:28:957 +05:30 Started transaction with span ID '"73b1dc7740fa2210"' and trace ID '"b771af2ade9844479abeb67fedb3231c"'.
+[2024-08-03 13:43:28:957 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:28:962 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:43:28:966 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:43:29:034 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 68.146ms.
+[2024-08-03 13:43:29:035 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:43:29:047 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 85.2472ms
+[2024-08-03 13:43:29:047 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:43:29:047 +05:30 Capturing transaction.
+[2024-08-03 13:43:29:048 +05:30 Envelope queued up: '"263846d8682444edb0a814424634bb6e"'
+[2024-08-03 13:43:29:048 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 92.2111ms
+[2024-08-03 13:43:29:201 +05:30 "HttpTransport": Envelope '"263846d8682444edb0a814424634bb6e"' successfully sent.
+[2024-08-03 13:45:17:501 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:45:17:502 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:17:506 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:17:506 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 5.8585ms
+[2024-08-03 13:45:17:507 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:45:17:508 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:17:509 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:17:509 +05:30 Started transaction with span ID '"ddd1b004f6c97171"' and trace ID '"55342329bf9b4d458e3c403dc0114c90"'.
+[2024-08-03 13:45:17:510 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:17:510 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:45:17:519 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:45:27:043 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:45:27:044 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:27:047 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:27:048 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 5.2635ms
+[2024-08-03 13:45:27:050 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:45:27:050 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:27:051 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:27:051 +05:30 Started transaction with span ID '"937660737a6c5aa8"' and trace ID '"1393916e7d7447c79daa54723e9c1cdd"'.
+[2024-08-03 13:45:27:052 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:27:052 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:45:27:054 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:45:47:589 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 30078.7369ms
+[2024-08-03 13:45:47:591 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:47:596 +05:30 Capturing transaction.
+[2024-08-03 13:45:47:597 +05:30 Failed to extract body.
+System.IO.IOException: The client reset the request stream.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.WebUtilities.FileBufferingReadStream.ReadAsync(Memory`1 buffer, CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadToEndAsyncInternal(CancellationToken cancellationToken)
+   at Sentry.Extensibility.DefaultRequestPayloadExtractor.DoExtractPayLoad(IHttpRequest request)
+   at Sentry.Extensibility.BaseRequestPayloadExtractor.ExtractPayload(IHttpRequest request)
+   at Sentry.Extensibility.RequestBodyExtractionDispatcher.ExtractPayload(IHttpRequest request)
+   at Sentry.AspNetCore.ScopeExtensions.SetBody(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+   at Sentry.AspNetCore.ScopeExtensions.Populate(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+[2024-08-03 13:45:47:600 +05:30 Envelope queued up: '"c8eaa30676c349c9bc431da35366e48e"'
+[2024-08-03 13:45:47:604 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 500 null "application/json" 30096.7955ms
+[2024-08-03 13:45:47:790 +05:30 "HttpTransport": Envelope '"c8eaa30676c349c9bc431da35366e48e"' successfully sent.
+[2024-08-03 13:45:55:160 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:45:55:161 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:55:163 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:55:163 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 4.4647ms
+[2024-08-03 13:45:55:165 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:45:55:165 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:55:167 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:55:167 +05:30 Started transaction with span ID '"5295cde6f78f3313"' and trace ID '"002d5bcc9ae148f5b4b846fe432f1439"'.
+[2024-08-03 13:45:55:167 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:55:168 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:45:55:170 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:45:55:197 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 26.8272ms.
+[2024-08-03 13:45:55:197 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:45:55:203 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 35.2755ms
+[2024-08-03 13:45:55:203 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:55:204 +05:30 Capturing transaction.
+[2024-08-03 13:45:55:204 +05:30 Envelope queued up: '"7d3e1c3bccfa4289a016608ec91847d6"'
+[2024-08-03 13:45:55:205 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 40.0955ms
+[2024-08-03 13:45:55:364 +05:30 "HttpTransport": Envelope '"7d3e1c3bccfa4289a016608ec91847d6"' successfully sent.
+[2024-08-03 13:45:57:082 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 30028.9314ms
+[2024-08-03 13:45:57:082 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:57:083 +05:30 Capturing transaction.
+[2024-08-03 13:45:57:084 +05:30 Failed to extract body.
+System.IO.IOException: The client reset the request stream.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.WebUtilities.FileBufferingReadStream.ReadAsync(Memory`1 buffer, CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadToEndAsyncInternal(CancellationToken cancellationToken)
+   at Sentry.Extensibility.DefaultRequestPayloadExtractor.DoExtractPayLoad(IHttpRequest request)
+   at Sentry.Extensibility.BaseRequestPayloadExtractor.ExtractPayload(IHttpRequest request)
+   at Sentry.Extensibility.RequestBodyExtractionDispatcher.ExtractPayload(IHttpRequest request)
+   at Sentry.AspNetCore.ScopeExtensions.SetBody(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+   at Sentry.AspNetCore.ScopeExtensions.Populate(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+[2024-08-03 13:45:57:087 +05:30 Envelope queued up: '"1cbbf11fe1d24367bd6801368321c752"'
+[2024-08-03 13:45:57:088 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 500 null "application/json" 30038.3329ms
+[2024-08-03 13:45:57:236 +05:30 "HttpTransport": Envelope '"1cbbf11fe1d24367bd6801368321c752"' successfully sent.
+[2024-08-03 13:45:58:207 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - null null
+[2024-08-03 13:45:58:207 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:58:208 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:58:208 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - 204 null null 1.6983ms
+[2024-08-03 13:45:58:209 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8" - null null
+[2024-08-03 13:45:58:209 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:58:210 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:58:210 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - null null
+[2024-08-03 13:45:58:210 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8" - 204 null null 1.5275ms
+[2024-08-03 13:45:58:211 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - "application/json" null
+[2024-08-03 13:45:58:211 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:58:211 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:58:211 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:58:211 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:58:212 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - 204 null null 1.33ms
+[2024-08-03 13:45:58:212 +05:30 Started transaction with span ID '"9e75bcb13767741b"' and trace ID '"27e80f3a34f341f8b2db2ccab8bb1278"'.
+[2024-08-03 13:45:58:212 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:58:213 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8" - "application/json" null
+[2024-08-03 13:45:58:213 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:58:214 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:58:214 +05:30 Started transaction with span ID '"fd4adf4f1bcf64a2"' and trace ID '"8ce021dd9c9f44588a04c86fe5cb3197"'.
+[2024-08-03 13:45:58:214 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:58:219 +05:30 Route matched with "{action = \"GetSupportTicketHeaderInfo\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketHeaderInfo(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.DashboardHeader.SupportTicketDashboardHeaderQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:45:58:223 +05:30 Route matched with "{action = \"GetSupportTicketProfileDetail\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketProfileDetail(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.ProfileBind.SupportTicketProfileDetailQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:45:58:224 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:45:58:224 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:45:58:272 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 47.6399ms.
+[2024-08-03 13:45:58:272 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketProfileDetailDto"'.
+[2024-08-03 13:45:58:281 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)" in 57.3056ms
+[2024-08-03 13:45:58:282 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:58:290 +05:30 Capturing transaction.
+[2024-08-03 13:45:58:291 +05:30 Envelope queued up: '"4eaf288ea8064d29b0f4a9e0be11a4e1"'
+[2024-08-03 13:45:58:291 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8" - 200 null "application/json; charset=utf-8" 78.8338ms
+[2024-08-03 13:45:58:400 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 175.2155ms.
+[2024-08-03 13:45:58:400 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketHeaderDetailDto"'.
+[2024-08-03 13:45:58:406 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" in 186.8321ms
+[2024-08-03 13:45:58:406 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:58:406 +05:30 Capturing transaction.
+[2024-08-03 13:45:58:407 +05:30 Envelope queued up: '"f42e750b944e4d1ea49ebafb756d5665"'
+[2024-08-03 13:45:58:407 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - "application/json" null
+[2024-08-03 13:45:58:407 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - 200 null "application/json; charset=utf-8" 196.4547ms
+[2024-08-03 13:45:58:407 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:45:58:408 +05:30 CORS policy execution successful.
+[2024-08-03 13:45:58:408 +05:30 Started transaction with span ID '"18be5c96693e0a36"' and trace ID '"a528e135067f4c1c9e7966a0241ba897"'.
+[2024-08-03 13:45:58:408 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:58:408 +05:30 Route matched with "{action = \"GetSupportTicketHeaderInfo\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketHeaderInfo(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.DashboardHeader.SupportTicketDashboardHeaderQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:45:58:408 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:45:58:451 +05:30 "HttpTransport": Envelope '"4eaf288ea8064d29b0f4a9e0be11a4e1"' successfully sent.
+[2024-08-03 13:45:58:525 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 116.6287ms.
+[2024-08-03 13:45:58:526 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketHeaderDetailDto"'.
+[2024-08-03 13:45:58:526 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" in 118.1305ms
+[2024-08-03 13:45:58:526 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:45:58:526 +05:30 Capturing transaction.
+[2024-08-03 13:45:58:527 +05:30 Envelope queued up: '"2efcdf045ef740bba923b7366b55aef0"'
+[2024-08-03 13:45:58:527 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=4954d0ed-b0aa-4bae-9976-d9022636ace8&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=93189e3b-6c77-42eb-9f4a-c1cc388c382c" - 200 null "application/json; charset=utf-8" 120.5256ms
+[2024-08-03 13:45:58:593 +05:30 "HttpTransport": Envelope '"f42e750b944e4d1ea49ebafb756d5665"' successfully sent.
+[2024-08-03 13:45:58:747 +05:30 "HttpTransport": Envelope '"2efcdf045ef740bba923b7366b55aef0"' successfully sent.
+[2024-08-03 13:46:22:175 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:46:22:175 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:46:22:176 +05:30 CORS policy execution successful.
+[2024-08-03 13:46:22:176 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 1.044ms
+[2024-08-03 13:46:22:177 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:46:22:177 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:46:22:178 +05:30 CORS policy execution successful.
+[2024-08-03 13:46:22:178 +05:30 Started transaction with span ID '"8ceb96b9f01590e8"' and trace ID '"9936f8a2aec9436b9aec27dd9f6d35c0"'.
+[2024-08-03 13:46:22:178 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:46:22:178 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:46:22:178 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:46:22:214 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 34.3989ms.
+[2024-08-03 13:46:22:214 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:46:22:217 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 38.8367ms
+[2024-08-03 13:46:22:217 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:46:22:217 +05:30 Capturing transaction.
+[2024-08-03 13:46:22:217 +05:30 Envelope queued up: '"ed4b5d4ba7724a75bad3a87fa6d3bd1f"'
+[2024-08-03 13:46:22:218 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 41.012ms
+[2024-08-03 13:46:22:359 +05:30 "HttpTransport": Envelope '"ed4b5d4ba7724a75bad3a87fa6d3bd1f"' successfully sent.
+[2024-08-03 13:48:29:512 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:48:29:514 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:48:29:517 +05:30 CORS policy execution successful.
+[2024-08-03 13:48:29:518 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 6.6997ms
+[2024-08-03 13:48:29:519 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:48:29:519 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:48:29:520 +05:30 CORS policy execution successful.
+[2024-08-03 13:48:29:520 +05:30 Started transaction with span ID '"761498b966f40883"' and trace ID '"89738bfce69c4e0984aa3f6ccb74a762"'.
+[2024-08-03 13:48:29:521 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:48:29:521 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:48:29:523 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:48:30:131 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:48:30:131 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:48:30:132 +05:30 CORS policy execution successful.
+[2024-08-03 13:48:30:132 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 1.298ms
+[2024-08-03 13:48:30:133 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:48:30:135 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:48:30:136 +05:30 CORS policy execution successful.
+[2024-08-03 13:48:30:137 +05:30 Started transaction with span ID '"1ff18698c7bfc8e3"' and trace ID '"3c61518a97a148f0971a25ffb71ec324"'.
+[2024-08-03 13:48:30:137 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:48:30:137 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:48:30:137 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:48:33:816 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:48:33:816 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:48:33:818 +05:30 CORS policy execution successful.
+[2024-08-03 13:48:33:818 +05:30 Started transaction with span ID '"3655649c960f790b"' and trace ID '"07ce29f8fc0c444b8d0c88049b6bff6f"'.
+[2024-08-03 13:48:33:818 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:48:33:819 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:48:33:820 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:48:45:194 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 15057.034ms.
+[2024-08-03 13:48:45:195 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:48:45:198 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 15060.8736ms
+[2024-08-03 13:48:45:198 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:48:45:198 +05:30 Capturing transaction.
+[2024-08-03 13:48:45:200 +05:30 Envelope queued up: '"579ed1f401e04f0f8fdfe1f61293372b"'
+[2024-08-03 13:48:45:201 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 15068.4935ms
+[2024-08-03 13:48:45:399 +05:30 "HttpTransport": Envelope '"579ed1f401e04f0f8fdfe1f61293372b"' successfully sent.
+[2024-08-03 13:48:48:851 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 15030.9964ms.
+[2024-08-03 13:48:48:852 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:48:48:853 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 15034.0467ms
+[2024-08-03 13:48:48:853 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:48:48:854 +05:30 Capturing transaction.
+[2024-08-03 13:48:48:855 +05:30 Envelope queued up: '"8e5ea218a0544648803b0162855e6c7d"'
+[2024-08-03 13:48:48:855 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 15039.5658ms
+[2024-08-03 13:48:49:011 +05:30 "HttpTransport": Envelope '"8e5ea218a0544648803b0162855e6c7d"' successfully sent.
+[2024-08-03 13:48:59:551 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 30029.5622ms
+[2024-08-03 13:48:59:552 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:48:59:552 +05:30 Capturing transaction.
+[2024-08-03 13:48:59:553 +05:30 Failed to extract body.
+System.IO.IOException: The client reset the request stream.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.WebUtilities.FileBufferingReadStream.ReadAsync(Memory`1 buffer, CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadToEndAsyncInternal(CancellationToken cancellationToken)
+   at Sentry.Extensibility.DefaultRequestPayloadExtractor.DoExtractPayLoad(IHttpRequest request)
+   at Sentry.Extensibility.BaseRequestPayloadExtractor.ExtractPayload(IHttpRequest request)
+   at Sentry.Extensibility.RequestBodyExtractionDispatcher.ExtractPayload(IHttpRequest request)
+   at Sentry.AspNetCore.ScopeExtensions.SetBody(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+   at Sentry.AspNetCore.ScopeExtensions.Populate(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+[2024-08-03 13:48:59:554 +05:30 Envelope queued up: '"f88364cee90b40e3ae5956e730c72656"'
+[2024-08-03 13:48:59:555 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 500 null "application/json" 30035.8252ms
+[2024-08-03 13:48:59:710 +05:30 "HttpTransport": Envelope '"f88364cee90b40e3ae5956e730c72656"' successfully sent.
+[2024-08-03 13:49:08:629 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:08:629 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:630 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - null null
+[2024-08-03 13:49:08:630 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:08:630 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:630 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:630 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:630 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 1.971ms
+[2024-08-03 13:49:08:631 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:631 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:631 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - 204 null null 0.9283ms
+[2024-08-03 13:49:08:631 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 0.7131ms
+[2024-08-03 13:49:08:632 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - "application/json" null
+[2024-08-03 13:49:08:632 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:08:632 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:632 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:633 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:633 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:633 +05:30 Started transaction with span ID '"1cbe1cd5b00d460d"' and trace ID '"9401292ef67848f4bf21d2857017cb61"'.
+[2024-08-03 13:49:08:633 +05:30 Started transaction with span ID '"266bcf2951304a46"' and trace ID '"fd3700d73663463ba610995f7657cff4"'.
+[2024-08-03 13:49:08:633 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:633 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:633 +05:30 Route matched with "{action = \"GetSupportTicketProfileDetail\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketProfileDetail(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.ProfileBind.SupportTicketProfileDetailQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:08:633 +05:30 Route matched with "{action = \"GetSupportTicketHeaderInfo\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketHeaderInfo(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.DashboardHeader.SupportTicketDashboardHeaderQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:08:634 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:08:634 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:08:648 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 14.4727ms.
+[2024-08-03 13:49:08:649 +05:30 Executing "OkObjectResult", writing value of type '"null"'.
+[2024-08-03 13:49:08:649 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" in 15.369ms
+[2024-08-03 13:49:08:649 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:649 +05:30 Capturing transaction.
+[2024-08-03 13:49:08:649 +05:30 Envelope queued up: '"ec6c6dfb47b24a0a87fcf22fb01d004a"'
+[2024-08-03 13:49:08:649 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 17.4523ms
+[2024-08-03 13:49:08:650 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:08:650 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:650 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:650 +05:30 Started transaction with span ID '"ada3a45236a64fa6"' and trace ID '"133b838d2f0b4cb89b4992ece6ae8179"'.
+[2024-08-03 13:49:08:650 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:650 +05:30 Route matched with "{action = \"GetSupportTicketHeaderInfo\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketHeaderInfo(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.DashboardHeader.SupportTicketDashboardHeaderQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:08:651 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:08:661 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 10.2448ms.
+[2024-08-03 13:49:08:662 +05:30 Executing "OkObjectResult", writing value of type '"null"'.
+[2024-08-03 13:49:08:662 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" in 11.8899ms
+[2024-08-03 13:49:08:663 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:663 +05:30 Capturing transaction.
+[2024-08-03 13:49:08:663 +05:30 Envelope queued up: '"d715df021d2a4e65a13595ed321d8030"'
+[2024-08-03 13:49:08:664 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 13.865ms
+[2024-08-03 13:49:08:678 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 44.2543ms.
+[2024-08-03 13:49:08:678 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketProfileDetailDto"'.
+[2024-08-03 13:49:08:680 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)" in 46.2587ms
+[2024-08-03 13:49:08:680 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:680 +05:30 Capturing transaction.
+[2024-08-03 13:49:08:681 +05:30 Envelope queued up: '"254f35973b994fd2b6eb434588aa705a"'
+[2024-08-03 13:49:08:681 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - 200 null "application/json; charset=utf-8" 48.7518ms
+[2024-08-03 13:49:08:688 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:08:688 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:688 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:688 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 0.7024ms
+[2024-08-03 13:49:08:689 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:08:689 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:689 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:689 +05:30 Started transaction with span ID '"b8a5ebde2b6b3bb1"' and trace ID '"07dbc4dca4ca44d7a9a04ada90cbfbd8"'.
+[2024-08-03 13:49:08:689 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:690 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:08:690 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:08:700 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 10.1205ms.
+[2024-08-03 13:49:08:700 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:08:701 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 10.8392ms
+[2024-08-03 13:49:08:701 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:701 +05:30 Capturing transaction.
+[2024-08-03 13:49:08:701 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:08:701 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:08:701 +05:30 Envelope queued up: '"f431fb9bff084bda85e8d0087b4999f1"'
+[2024-08-03 13:49:08:701 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 200 null "application/json; charset=utf-8" 12.5287ms
+[2024-08-03 13:49:08:701 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:08:701 +05:30 Started transaction with span ID '"4afd15cc6ec9954e"' and trace ID '"5957ec4596374233a3de3bee63df1a0d"'.
+[2024-08-03 13:49:08:702 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:702 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:08:702 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:08:713 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 10.4936ms.
+[2024-08-03 13:49:08:713 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:08:713 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 11.5657ms
+[2024-08-03 13:49:08:714 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:08:714 +05:30 Capturing transaction.
+[2024-08-03 13:49:08:715 +05:30 Envelope queued up: '"3cf153325f1a4740933b8642fb3b06ba"'
+[2024-08-03 13:49:08:715 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 200 null "application/json; charset=utf-8" 13.9707ms
+[2024-08-03 13:49:08:800 +05:30 "HttpTransport": Envelope '"ec6c6dfb47b24a0a87fcf22fb01d004a"' successfully sent.
+[2024-08-03 13:49:08:962 +05:30 "HttpTransport": Envelope '"d715df021d2a4e65a13595ed321d8030"' successfully sent.
+[2024-08-03 13:49:09:177 +05:30 "HttpTransport": Envelope '"254f35973b994fd2b6eb434588aa705a"' successfully sent.
+[2024-08-03 13:49:09:332 +05:30 "HttpTransport": Envelope '"f431fb9bff084bda85e8d0087b4999f1"' successfully sent.
+[2024-08-03 13:49:09:492 +05:30 "HttpTransport": Envelope '"3cf153325f1a4740933b8642fb3b06ba"' successfully sent.
+[2024-08-03 13:49:18:829 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:18:829 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:829 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - null null
+[2024-08-03 13:49:18:829 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:829 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:829 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 1.1125ms
+[2024-08-03 13:49:18:829 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:18:830 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:830 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:830 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - 204 null null 0.902ms
+[2024-08-03 13:49:18:830 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:830 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 1.1252ms
+[2024-08-03 13:49:18:831 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:18:831 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - "application/json" null
+[2024-08-03 13:49:18:831 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:831 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:831 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:831 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:831 +05:30 Started transaction with span ID '"e3c943fbcb75dac9"' and trace ID '"62a6d0ccd2fc4378815f5041ad033cf3"'.
+[2024-08-03 13:49:18:831 +05:30 Started transaction with span ID '"19a2d96fdadb10bf"' and trace ID '"4b6e014a2e3848af9e3da1aa260a776e"'.
+[2024-08-03 13:49:18:831 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:831 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:831 +05:30 Route matched with "{action = \"GetSupportTicketHeaderInfo\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketHeaderInfo(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.DashboardHeader.SupportTicketDashboardHeaderQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:18:831 +05:30 Route matched with "{action = \"GetSupportTicketProfileDetail\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketProfileDetail(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.ProfileBind.SupportTicketProfileDetailQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:18:832 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:18:832 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:18:843 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 11.047ms.
+[2024-08-03 13:49:18:843 +05:30 Executing "OkObjectResult", writing value of type '"null"'.
+[2024-08-03 13:49:18:844 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" in 12.1105ms
+[2024-08-03 13:49:18:844 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:844 +05:30 Capturing transaction.
+[2024-08-03 13:49:18:845 +05:30 Envelope queued up: '"dd77f6c3d42041f5b55cd58428168a9f"'
+[2024-08-03 13:49:18:845 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 14.2321ms
+[2024-08-03 13:49:18:845 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:18:846 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:846 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:846 +05:30 Started transaction with span ID '"d57cadd23b3245a0"' and trace ID '"6ebcc5a425174c25bc5a8bffbfe47cc5"'.
+[2024-08-03 13:49:18:846 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:846 +05:30 Route matched with "{action = \"GetSupportTicketHeaderInfo\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketHeaderInfo(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.DashboardHeader.SupportTicketDashboardHeaderQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:18:847 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:18:856 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 8.8488ms.
+[2024-08-03 13:49:18:856 +05:30 Executing "OkObjectResult", writing value of type '"null"'.
+[2024-08-03 13:49:18:856 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" in 9.4675ms
+[2024-08-03 13:49:18:856 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:856 +05:30 Capturing transaction.
+[2024-08-03 13:49:18:856 +05:30 Envelope queued up: '"4a2d5c1dddb141d5bea623754b8a3a4d"'
+[2024-08-03 13:49:18:856 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 11.1318ms
+[2024-08-03 13:49:18:867 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 35.228ms.
+[2024-08-03 13:49:18:867 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketProfileDetailDto"'.
+[2024-08-03 13:49:18:868 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)" in 36.1721ms
+[2024-08-03 13:49:18:868 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:868 +05:30 Capturing transaction.
+[2024-08-03 13:49:18:869 +05:30 Envelope queued up: '"e35cf0f0fbf04a358cbb574d3f02138d"'
+[2024-08-03 13:49:18:869 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - 200 null "application/json; charset=utf-8" 38.2373ms
+[2024-08-03 13:49:18:884 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:18:884 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:884 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:884 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 0.6265ms
+[2024-08-03 13:49:18:885 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:18:886 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:886 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:886 +05:30 Started transaction with span ID '"bfcff2e1d322373d"' and trace ID '"1f584dca65374d9080ef7dfcfd82c23b"'.
+[2024-08-03 13:49:18:886 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:886 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:18:887 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:18:899 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 11.9485ms.
+[2024-08-03 13:49:18:899 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:18:899 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 12.5766ms
+[2024-08-03 13:49:18:899 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:899 +05:30 Capturing transaction.
+[2024-08-03 13:49:18:900 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:18:900 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:18:900 +05:30 Envelope queued up: '"bf8823595a2b47af960e978dc7b6ea99"'
+[2024-08-03 13:49:18:900 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 200 null "application/json; charset=utf-8" 15.074ms
+[2024-08-03 13:49:18:900 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:18:901 +05:30 Started transaction with span ID '"dd51f7d2b7634ceb"' and trace ID '"ffe554b45c734320819f47b8adc4b473"'.
+[2024-08-03 13:49:18:901 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:901 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:18:901 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:18:915 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 13.6649ms.
+[2024-08-03 13:49:18:917 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:18:919 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 17.534ms
+[2024-08-03 13:49:18:919 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:18:919 +05:30 Capturing transaction.
+[2024-08-03 13:49:18:920 +05:30 Envelope queued up: '"1e315a15c76643ef8806a908088bf93b"'
+[2024-08-03 13:49:18:920 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 200 null "application/json; charset=utf-8" 20.0327ms
+[2024-08-03 13:49:18:998 +05:30 "HttpTransport": Envelope '"dd77f6c3d42041f5b55cd58428168a9f"' successfully sent.
+[2024-08-03 13:49:19:159 +05:30 "HttpTransport": Envelope '"4a2d5c1dddb141d5bea623754b8a3a4d"' successfully sent.
+[2024-08-03 13:49:19:315 +05:30 "HttpTransport": Envelope '"e35cf0f0fbf04a358cbb574d3f02138d"' successfully sent.
+[2024-08-03 13:49:19:471 +05:30 "HttpTransport": Envelope '"bf8823595a2b47af960e978dc7b6ea99"' successfully sent.
+[2024-08-03 13:49:19:622 +05:30 "HttpTransport": Envelope '"1e315a15c76643ef8806a908088bf93b"' successfully sent.
+[2024-08-03 13:49:38:166 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:49:38:167 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:38:168 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:38:168 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 2.7646ms
+[2024-08-03 13:49:38:169 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:49:38:170 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:38:170 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:38:171 +05:30 Started transaction with span ID '"6ad9491248d97056"' and trace ID '"f81ceabd355d4b5cb67abb0e02f28982"'.
+[2024-08-03 13:49:38:171 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:38:172 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:38:173 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:38:220 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 46.4732ms.
+[2024-08-03 13:49:38:220 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:38:221 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 49.3118ms
+[2024-08-03 13:49:38:222 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:38:222 +05:30 Capturing transaction.
+[2024-08-03 13:49:38:229 +05:30 Envelope queued up: '"92ecb49626294e5083a4aa6b5408a63e"'
+[2024-08-03 13:49:38:230 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 61.1684ms
+[2024-08-03 13:49:38:238 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:49:38:238 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:38:239 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:38:239 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 0.9804ms
+[2024-08-03 13:49:38:240 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:49:38:240 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:38:240 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:38:241 +05:30 Started transaction with span ID '"ae4732db62d8c81d"' and trace ID '"59807949c4a04772b59aff0343499ef4"'.
+[2024-08-03 13:49:38:241 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:38:241 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:38:241 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:38:271 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 29.2132ms.
+[2024-08-03 13:49:38:271 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:38:272 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 31.183ms
+[2024-08-03 13:49:38:273 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:38:273 +05:30 Capturing transaction.
+[2024-08-03 13:49:38:273 +05:30 Envelope queued up: '"3db3556ba6b4429d91320cdedea6de1d"'
+[2024-08-03 13:49:38:274 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 33.9085ms
+[2024-08-03 13:49:38:389 +05:30 "HttpTransport": Envelope '"92ecb49626294e5083a4aa6b5408a63e"' successfully sent.
+[2024-08-03 13:49:38:564 +05:30 "HttpTransport": Envelope '"3db3556ba6b4429d91320cdedea6de1d"' successfully sent.
+[2024-08-03 13:49:45:052 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:49:45:053 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:45:055 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:45:055 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 3.5528ms
+[2024-08-03 13:49:45:056 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:49:45:057 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:45:057 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:45:058 +05:30 Started transaction with span ID '"fe5ff4e0f0fe4354"' and trace ID '"3bb9fdbf3baa44acbee63aee0e5e8ab0"'.
+[2024-08-03 13:49:45:058 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:45:058 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:45:058 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:45:085 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 26.5843ms.
+[2024-08-03 13:49:45:086 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:45:086 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 28.1298ms
+[2024-08-03 13:49:45:087 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:45:087 +05:30 Capturing transaction.
+[2024-08-03 13:49:45:088 +05:30 Envelope queued up: '"98fdd6ac56c645b0833107a155b830d9"'
+[2024-08-03 13:49:45:088 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 32.1658ms
+[2024-08-03 13:49:45:246 +05:30 "HttpTransport": Envelope '"98fdd6ac56c645b0833107a155b830d9"' successfully sent.
+[2024-08-03 13:49:47:202 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:47:202 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:47:203 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:47:203 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 1.1065ms
+[2024-08-03 13:49:47:204 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - null null
+[2024-08-03 13:49:47:204 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:47:204 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:47:204 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:47:204 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:47:204 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - 204 null null 0.8879ms
+[2024-08-03 13:49:47:205 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:47:205 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 0.8692ms
+[2024-08-03 13:49:47:205 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:47:205 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:47:205 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:47:206 +05:30 Started transaction with span ID '"3bddc4f99a828ac3"' and trace ID '"6ff20895d55442beb6a692b1b72b2540"'.
+[2024-08-03 13:49:47:206 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:47:206 +05:30 Route matched with "{action = \"GetSupportTicketHeaderInfo\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketHeaderInfo(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.DashboardHeader.SupportTicketDashboardHeaderQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:47:206 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - "application/json" null
+[2024-08-03 13:49:47:206 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:47:206 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:47:206 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:47:207 +05:30 Started transaction with span ID '"c8453ea364d32b85"' and trace ID '"eadbda9e205b4c489e3305bda6c740d9"'.
+[2024-08-03 13:49:47:207 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:47:207 +05:30 Route matched with "{action = \"GetSupportTicketProfileDetail\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketProfileDetail(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.ProfileBind.SupportTicketProfileDetailQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:47:207 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:52:269 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 5062.6314ms.
+[2024-08-03 13:49:52:271 +05:30 Executing "OkObjectResult", writing value of type '"null"'.
+[2024-08-03 13:49:52:271 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" in 5065.2832ms
+[2024-08-03 13:49:52:271 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:52:272 +05:30 Capturing transaction.
+[2024-08-03 13:49:52:273 +05:30 Envelope queued up: '"64bd9b2abd744ac596b5c09c9a1c37bb"'
+[2024-08-03 13:49:52:274 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 5068.9668ms
+[2024-08-03 13:49:52:275 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:52:275 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:52:276 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:52:277 +05:30 Started transaction with span ID '"df73870cf85a4eb4"' and trace ID '"ac0e0a5048a94190a7e9b0356fe9d82a"'.
+[2024-08-03 13:49:52:277 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:52:277 +05:30 Route matched with "{action = \"GetSupportTicketHeaderInfo\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSupportTicketHeaderInfo(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.DashboardHeader.SupportTicketDashboardHeaderQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:52:278 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:52:291 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 12.7799ms.
+[2024-08-03 13:49:52:292 +05:30 Executing "OkObjectResult", writing value of type '"null"'.
+[2024-08-03 13:49:52:292 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)" in 14.4865ms
+[2024-08-03 13:49:52:292 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketHeaderInfo (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:52:292 +05:30 Capturing transaction.
+[2024-08-03 13:49:52:293 +05:30 Envelope queued up: '"756c03d560484a0a8d942c73a182df63"'
+[2024-08-03 13:49:52:294 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportHeader""?ticketId=75c06033-7215-4471-b013-0e15852e6f24&UserId=e7a18059-73ca-4254-aea9-69a199afb818&SessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 18.802ms
+[2024-08-03 13:49:52:315 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - null null
+[2024-08-03 13:49:52:315 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:52:315 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:52:315 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 204 null null 0.7597ms
+[2024-08-03 13:49:52:317 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:52:317 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:52:317 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:52:317 +05:30 Started transaction with span ID '"3fb14ab5d246ae"' and trace ID '"895453cd266b43678411c4ffab307589"'.
+[2024-08-03 13:49:52:318 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:52:318 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:52:318 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:52:328 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 10.439ms.
+[2024-08-03 13:49:52:329 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:52:329 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 11.2094ms
+[2024-08-03 13:49:52:329 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:52:329 +05:30 Capturing transaction.
+[2024-08-03 13:49:52:330 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - "application/json" null
+[2024-08-03 13:49:52:330 +05:30 Envelope queued up: '"6d2806f5a1fd4aa6b090cd97de5188e2"'
+[2024-08-03 13:49:52:330 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:49:52:330 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 200 null "application/json; charset=utf-8" 13.169ms
+[2024-08-03 13:49:52:330 +05:30 CORS policy execution successful.
+[2024-08-03 13:49:52:330 +05:30 Started transaction with span ID '"5bd3e6cf1bd48eaa"' and trace ID '"275f276f65e24cd5b0c6c672312780c5"'.
+[2024-08-03 13:49:52:330 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:52:330 +05:30 Route matched with "{action = \"TicketTransfer\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TicketTransfer(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboard.MyDashboardStatusWiseTicketCounterQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:49:52:331 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:49:52:343 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 11.7774ms.
+[2024-08-03 13:49:52:343 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Wrappers.ApiResponse`1[[AvinyeCrm.Support.Domain.Dto.SystemManagement.MyDashboardCounter, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:49:52:343 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)" in 12.7517ms
+[2024-08-03 13:49:52:343 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.TicketTransfer (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:49:52:343 +05:30 Capturing transaction.
+[2024-08-03 13:49:52:345 +05:30 Envelope queued up: '"a367e19da27941a3acc0529fbbac6240"'
+[2024-08-03 13:49:52:345 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/MyTicketStatusWiseCounter""?CreatedBy=e7a18059-73ca-4254-aea9-69a199afb818&sessionId=4f7c90ed-08b0-4382-99b2-8ceae0d65754" - 200 null "application/json; charset=utf-8" 15.8009ms
+[2024-08-03 13:49:52:435 +05:30 "HttpTransport": Envelope '"64bd9b2abd744ac596b5c09c9a1c37bb"' successfully sent.
+[2024-08-03 13:49:52:598 +05:30 "HttpTransport": Envelope '"756c03d560484a0a8d942c73a182df63"' successfully sent.
+[2024-08-03 13:49:52:756 +05:30 "HttpTransport": Envelope '"6d2806f5a1fd4aa6b090cd97de5188e2"' successfully sent.
+[2024-08-03 13:49:52:920 +05:30 "HttpTransport": Envelope '"a367e19da27941a3acc0529fbbac6240"' successfully sent.
+[2024-08-03 13:50:02:260 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 15052.3617ms.
+[2024-08-03 13:50:02:261 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketProfileDetailDto"'.
+[2024-08-03 13:50:02:261 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)" in 15054.4636ms
+[2024-08-03 13:50:02:262 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetSupportTicketProfileDetail (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:50:02:262 +05:30 Capturing transaction.
+[2024-08-03 13:50:02:263 +05:30 Failed to extract body.
+System.IO.IOException: The client reset the request stream.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestPipeReader.ReadAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.WebUtilities.FileBufferingReadStream.ReadAsync(Memory`1 buffer, CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadToEndAsyncInternal(CancellationToken cancellationToken)
+   at Sentry.Extensibility.DefaultRequestPayloadExtractor.DoExtractPayLoad(IHttpRequest request)
+   at Sentry.Extensibility.BaseRequestPayloadExtractor.ExtractPayload(IHttpRequest request)
+   at Sentry.Extensibility.RequestBodyExtractionDispatcher.ExtractPayload(IHttpRequest request)
+   at Sentry.AspNetCore.ScopeExtensions.SetBody(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+   at Sentry.AspNetCore.ScopeExtensions.Populate(Scope scope, HttpContext context, SentryAspNetCoreOptions options)
+[2024-08-03 13:50:02:267 +05:30 Envelope queued up: '"68645740e0ea4b309598a2cab5a54893"'
+[2024-08-03 13:50:02:267 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/GetSupportTicketProfileDetail""?ticketId=75c06033-7215-4471-b013-0e15852e6f24" - 499 null "application/json; charset=utf-8" 15061.5677ms
+[2024-08-03 13:50:02:426 +05:30 "HttpTransport": Envelope '"68645740e0ea4b309598a2cab5a54893"' successfully sent.
+[2024-08-03 13:55:31:584 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:55:31:585 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:55:31:587 +05:30 CORS policy execution successful.
+[2024-08-03 13:55:31:587 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 3.7898ms
+[2024-08-03 13:55:31:588 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:55:31:588 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:55:31:589 +05:30 CORS policy execution successful.
+[2024-08-03 13:55:31:589 +05:30 Started transaction with span ID '"23b6358ab82a901c"' and trace ID '"3519a08baf024823b214c141d234c9ac"'.
+[2024-08-03 13:55:31:589 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:55:31:590 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:55:31:591 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:55:32:329 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:55:32:329 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:55:32:329 +05:30 CORS policy execution successful.
+[2024-08-03 13:55:32:330 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 0.8661ms
+[2024-08-03 13:55:32:331 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:55:32:331 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:55:32:331 +05:30 CORS policy execution successful.
+[2024-08-03 13:55:32:331 +05:30 Started transaction with span ID '"62973b8b3e24d764"' and trace ID '"5a409da67a1744a0ab5a12f522a567f4"'.
+[2024-08-03 13:55:32:332 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:55:32:332 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:55:32:332 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:55:46:640 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 15048.7032ms.
+[2024-08-03 13:55:46:641 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:55:46:641 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 15051.3863ms
+[2024-08-03 13:55:46:641 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:55:46:642 +05:30 Capturing transaction.
+[2024-08-03 13:55:46:643 +05:30 Envelope queued up: '"fc4c53e39e524ac78ff4a70898840880"'
+[2024-08-03 13:55:46:643 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 15054.6775ms
+[2024-08-03 13:55:46:987 +05:30 "HttpTransport": Envelope '"fc4c53e39e524ac78ff4a70898840880"' successfully sent.
+[2024-08-03 13:55:47:364 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 15031.7005ms.
+[2024-08-03 13:55:47:365 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:55:47:366 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 15033.9646ms
+[2024-08-03 13:55:47:366 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:55:47:366 +05:30 Capturing transaction.
+[2024-08-03 13:55:47:368 +05:30 Envelope queued up: '"6980a7967a474165a326b1e2d575756a"'
+[2024-08-03 13:55:47:368 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 15037.9746ms
+[2024-08-03 13:55:47:528 +05:30 "HttpTransport": Envelope '"6980a7967a474165a326b1e2d575756a"' successfully sent.
+[2024-08-03 13:56:18:209 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:56:18:210 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:56:18:211 +05:30 CORS policy execution successful.
+[2024-08-03 13:56:18:211 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 1.3415ms
+[2024-08-03 13:56:18:211 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:56:18:211 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:56:18:212 +05:30 CORS policy execution successful.
+[2024-08-03 13:56:18:212 +05:30 Started transaction with span ID '"2e7750960d86097d"' and trace ID '"7600a4d4d00f49f7894f939ee3109767"'.
+[2024-08-03 13:56:18:212 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:56:18:212 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:56:18:213 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:56:18:218 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:56:18:219 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:56:18:219 +05:30 CORS policy execution successful.
+[2024-08-03 13:56:18:219 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 1.1512ms
+[2024-08-03 13:56:18:221 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:56:18:221 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:56:18:222 +05:30 CORS policy execution successful.
+[2024-08-03 13:56:18:223 +05:30 Started transaction with span ID '"efa3246dd980bfbc"' and trace ID '"72f80440de59441ba73809cd87cc4251"'.
+[2024-08-03 13:56:18:224 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:56:18:224 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:56:18:224 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:56:18:239 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 26.2787ms.
+[2024-08-03 13:56:18:240 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:56:18:241 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 28.9482ms
+[2024-08-03 13:56:18:242 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:56:18:243 +05:30 Capturing transaction.
+[2024-08-03 13:56:18:247 +05:30 Envelope queued up: '"7db11c9270ed45308f893ef96f6088fa"'
+[2024-08-03 13:56:18:251 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 39.4551ms
+[2024-08-03 13:56:18:257 +05:30 Executed action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 32.1484ms.
+[2024-08-03 13:56:18:257 +05:30 Executing "OkObjectResult", writing value of type '"AvinyeCrm.Support.Application.Shared.Models.PaginatedList`1[[AvinyeCrm.Support.Domain.Dto.SupportActivity.CrmSupportTicketDetailDto, AvinyeCrm.Support.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"'.
+[2024-08-03 13:56:18:258 +05:30 Executed action "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" in 33.8337ms
+[2024-08-03 13:56:18:259 +05:30 Executed endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:56:18:260 +05:30 Capturing transaction.
+[2024-08-03 13:56:18:261 +05:30 Envelope queued up: '"070ed2ef4ed44c3786cf846e1f7e67dd"'
+[2024-08-03 13:56:18:261 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 200 null "application/json; charset=utf-8" 40.7144ms
+[2024-08-03 13:56:18:414 +05:30 "HttpTransport": Envelope '"7db11c9270ed45308f893ef96f6088fa"' successfully sent.
+[2024-08-03 13:56:18:572 +05:30 "HttpTransport": Envelope '"070ed2ef4ed44c3786cf846e1f7e67dd"' successfully sent.
+[2024-08-03 13:59:41:980 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:59:41:986 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:59:41:995 +05:30 CORS policy execution successful.
+[2024-08-03 13:59:41:996 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 15.5172ms
+[2024-08-03 13:59:42:003 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:59:42:003 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:59:42:004 +05:30 CORS policy execution successful.
+[2024-08-03 13:59:42:004 +05:30 Started transaction with span ID '"e528a767bef2ca71"' and trace ID '"741275eed8f649da8651f5d69dfe56a5"'.
+[2024-08-03 13:59:42:004 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:59:42:005 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:59:42:007 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:59:42:742 +05:30 Request starting "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - null null
+[2024-08-03 13:59:42:742 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:59:42:742 +05:30 CORS policy execution successful.
+[2024-08-03 13:59:42:742 +05:30 Request finished "HTTP/2" "OPTIONS" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - 204 null null 0.7548ms
+[2024-08-03 13:59:42:743 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/api/v1/AllSupportTicket""?searchColoum=%5B%5D&sessionId=&sortColumn=undefined&sortOrder=ASC&pageNumber=1&pageSize=10&fields=&sortorder=ASC" - "application/json" null
+[2024-08-03 13:59:42:743 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-03 13:59:42:744 +05:30 CORS policy execution successful.
+[2024-08-03 13:59:42:744 +05:30 Started transaction with span ID '"fa5e1408ef6b9eb2"' and trace ID '"a0a05be666874a7f91210473ea0d2aa3"'.
+[2024-08-03 13:59:42:744 +05:30 Executing endpoint '"AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)"'
+[2024-08-03 13:59:42:744 +05:30 Route matched with "{action = \"GetAllTicket\", controller = \"SupportTicket\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTicket(MediatR.ISender, AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAll.AllSupportTicketQuery, System.Threading.CancellationToken)" on controller "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController" ("AvinyeCrm.Support.Api").
+[2024-08-03 13:59:42:744 +05:30 Executing action method "AvinyeCrm.Support.Api.Endpoints.Ticket.SupportTicketController.GetAllTicket (AvinyeCrm.Support.Api)" - Validation state: Valid
+[2024-08-03 13:59:59:357 +05:30 Application is shutting down...

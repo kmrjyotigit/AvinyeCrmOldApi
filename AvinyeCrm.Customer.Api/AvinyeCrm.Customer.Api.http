@@ -1,0 +1,6 @@
+@AvinyeCrm.Customer.Api_HostAddress = http://localhost:5048
+
+GET {{AvinyeCrm.Customer.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
