@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "UxhGXY19nrpXCpQN12WDPZIAf7H8irt/FcZXZbAEtu79cF7VNyznGhoU93IJZmkGD3mk8qkAx3/jUQmOj8j65g==",
+  "dgSpecHash": "K0zIULXdbIQ=",
   "success": true,
   "projectFilePath": "/Users/Project/Avinyaerp/CRM/Version1/API/Ivt.Hangfire/Ivt.Hangfire.csproj",
   "expectedPackageFiles": [
@@ -50,6 +50,12 @@
       "targetGraphs": [
         "net8.0"
       ]
+    },
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json."
     }
   ]
 }

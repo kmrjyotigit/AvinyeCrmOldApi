@@ -55,6 +55,7 @@ public class MongoDatabaseConnection
      public string CrmMasterIndustryCollectionName { get; set; } = null!;
      public string CrmSupportPriorityLogCollectionName { get; set; } = null!;
      public string WhatsAppMessageLogCollectionName { get; set; } = null!;
+     public string ServiceStopCollectionName { get; set; } = null!;
     // public string ContactBookCollectionName { get; set; } = null!;
     // public string CrmSupPrefixCollectionName { get; set; } = null!;
 }

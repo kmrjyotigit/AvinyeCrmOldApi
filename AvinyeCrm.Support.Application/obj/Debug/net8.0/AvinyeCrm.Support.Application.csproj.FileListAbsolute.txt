@@ -37,3 +37,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/bin/Debug/net8.0/Microsoft.Net.Http.Headers.dll
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/bin/Debug/net8.0/System.IO.Pipelines.dll
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/bin/Debug/net8.0/Microsoft.AspNetCore.Connections.Abstractions.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/obj/Debug/net8.0/AvinyeCrm.Support.Application.sourcelink.json

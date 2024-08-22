@@ -332,3 +332,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/obj/Release/net8.0/AvinyeCrm.Support.Api.pdb
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/obj/Release/net8.0/AvinyeCrm.Support.Api.genruntimeconfig.cache
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/obj/Release/net8.0/ref/AvinyeCrm.Support.Api.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api/obj/Release/net8.0/AvinyeCrm.Support.Api.sourcelink.json

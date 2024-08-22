@@ -13,3 +13,26 @@
 [2024-08-17 00:35:54:781 +05:30 Disposing the Hub.
 [2024-08-17 00:35:54:965 +05:30 AppDomain process exited: Disposing SDK.
 [2024-08-17 00:35:54:965 +05:30 Disposing the Hub.
+[2024-08-17 02:21:05:519 +05:30 Now listening on: "https://localhost:7107"
+[2024-08-17 02:21:05:542 +05:30 Now listening on: "http://localhost:5077"
+[2024-08-17 02:21:05:543 +05:30 Application started. Press Ctrl+C to shut down.
+[2024-08-17 02:21:05:544 +05:30 Hosting environment: "Development"
+[2024-08-17 02:21:05:544 +05:30 Content root path: "/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Api"
+[2024-08-17 02:21:05:857 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/index.html""" - null null
+[2024-08-17 02:21:05:864 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-17 02:21:05:925 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/index.html""" - 200 null "text/html;charset=utf-8" 70.3557ms
+[2024-08-17 02:21:05:930 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui.css""" - null null
+[2024-08-17 02:21:05:930 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-17 02:21:05:933 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui-bundle.js""" - null null
+[2024-08-17 02:21:05:934 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-17 02:21:05:939 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui-standalone-preset.js""" - null null
+[2024-08-17 02:21:05:940 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-17 02:21:05:946 +05:30 Sending file. Request path: '"/swagger-ui.css"'. Physical path: '"N/A"'
+[2024-08-17 02:21:05:946 +05:30 Sending file. Request path: '"/swagger-ui-bundle.js"'. Physical path: '"N/A"'
+[2024-08-17 02:21:05:947 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui-bundle.js""" - 200 1061536 "text/javascript" 14.3429ms
+[2024-08-17 02:21:05:952 +05:30 Sending file. Request path: '"/swagger-ui-standalone-preset.js"'. Physical path: '"N/A"'
+[2024-08-17 02:21:05:952 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui-standalone-preset.js""" - 200 312163 "text/javascript" 12.797ms
+[2024-08-17 02:21:05:947 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/swagger-ui.css""" - 200 144929 "text/css" 17.4288ms
+[2024-08-17 02:21:06:181 +05:30 Request starting "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/v1/swagger.json""" - null null
+[2024-08-17 02:21:06:182 +05:30 Sentry trace header is null. Creating new Sentry Propagation Context.
+[2024-08-17 02:21:06:317 +05:30 Request finished "HTTP/2" "GET" "https"://"localhost:7107""""/swagger/v1/swagger.json""" - 200 null "application/json;charset=utf-8" 135.7642ms

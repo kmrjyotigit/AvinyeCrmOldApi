@@ -41,3 +41,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/bin/Debug/net8.0/Microsoft.Extensions.Features.dll
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/bin/Debug/net8.0/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/bin/Debug/net8.0/Microsoft.AspNetCore.Http.Abstractions.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Persistance/obj/Debug/net8.0/AvinyeCrm.Support.Persistance.sourcelink.json

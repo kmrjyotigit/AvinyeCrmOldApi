@@ -129,3 +129,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/Ivt.Hangfire/obj/Release/net8.0/Ivt.Hangfire.pdb
 /Users/Project/Avinyaerp/CRM/Version1/API/Ivt.Hangfire/obj/Release/net8.0/Ivt.Hangfire.genruntimeconfig.cache
 /Users/Project/Avinyaerp/CRM/Version1/API/Ivt.Hangfire/obj/Release/net8.0/ref/Ivt.Hangfire.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/Ivt.Hangfire/obj/Release/net8.0/Ivt.Hangfire.sourcelink.json

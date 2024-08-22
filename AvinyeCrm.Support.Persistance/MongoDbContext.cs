@@ -469,6 +469,7 @@ namespace AvinyeCrm.Support.Persistance
         public IMongoCollection<CrmMstIndustryEntity> CrmMstIndustry { get;  set; }
         public IMongoCollection<CrmSupportPriorityLogEntity> CrmSupportPriorityLog { get; set; }
         public IMongoCollection<WhatsAppMessageLog> WhatsAppMessageLog { get; set; }
+        public IMongoCollection<ServiceStopEntity> ServiceStop { get; set; }
         public IMongoCollection<CrmSupportTicketIssueEntity> CrmSupportTicketIssue { get;  set; }
         public IMongoCollection<CrmActivityEntity> CrmActivity { get;  set; }
         public IMongoCollection<CrmCommunicationEntity> CrmCommunication { get;  set; }
@@ -545,6 +546,7 @@ namespace AvinyeCrm.Support.Persistance
             CrmSupportTicketUserMapping = mongoDatabase.GetCollection<CrmSupportTicketUserMappingEntity>(mongoDatabaseSettings.CrmSupportTicketUserMappingCollectionName);
             CrmSupportPriorityLog = mongoDatabase.GetCollection<CrmSupportPriorityLogEntity>(mongoDatabaseSettings.CrmSupportPriorityLogCollectionName);
             WhatsAppMessageLog = mongoDatabase.GetCollection<WhatsAppMessageLog>(mongoDatabaseSettings.WhatsAppMessageLogCollectionName);
+            ServiceStop = mongoDatabase.GetCollection<ServiceStopEntity>(mongoDatabaseSettings.ServiceStopCollectionName);
 
         }
 

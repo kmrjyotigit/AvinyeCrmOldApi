@@ -834,6 +834,311 @@
 // }
 //
 //
+//
+//
+// using AutoMapper;
+// using AvinyeCrm.Support.Application.Features.Utility.SystemSettings;
+// using AvinyeCrm.Support.Application.Shared.Interface;
+// using AvinyeCrm.Support.Application.Wrappers;
+// using AvinyeCrm.Support.Domain.Dto;
+// using AvinyeCrm.Support.Domain.Entity.SupportActivity;
+// using AvinyeCrm.Support.Domain.Entity.SystemManagement;
+// using MediatR;
+// using Microsoft.Extensions.Caching.Memory;
+// using MongoDB.Driver;
+//
+// namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicketAllotment
+// {
+//     public class AutoTicketAllotmentQuery : IRequest<ApiResponse<CrmAutoTicketAllotmentDto>>
+//     {
+//         public string? CreatedBy { get; set; }
+//         public string? SessionId { get; set; }
+//
+//         internal class AutoTicketAllotmentQueryHandler(ICrMDbContext context, IMapper mapper, IMemoryCache cache)
+//             : IRequestHandler<AutoTicketAllotmentQuery, ApiResponse<CrmAutoTicketAllotmentDto>>
+//         {
+//             private readonly IMapper _mapper = mapper;
+//             private readonly IMemoryCache _cache = cache;
+//
+//             public async Task<ApiResponse<CrmAutoTicketAllotmentDto>> Handle(AutoTicketAllotmentQuery request, CancellationToken cancellationToken)
+//             {
+//                 var client = new MongoClient(context.ConnectionStrings);
+//                 using var session = await client.StartSessionAsync(cancellationToken: cancellationToken);
+//                 session.StartTransaction();
+//                 try
+//                 {
+//                     var systemCheck = new SystemSettingsSessionCheckUtility();
+//                     var sessionDetails = systemCheck.CheckSystemSession(context, request.CreatedBy, request.SessionId);
+//                     if (sessionDetails == null)
+//                     {
+//                         return new ApiResponse<CrmAutoTicketAllotmentDto>(null, "SESSION", "Session is expired", "SESSION_EXPIRE");
+//                     }
+//                     var ticketId = GetPriorityTicketId(request.CreatedBy, request.SessionId) ?? "TICKET_NOT_AVAILABLE";
+//                     await session.CommitTransactionAsync(cancellationToken);
+//                     return CreateSuccessResponse(ticketId);
+//                 }
+//                 catch (Exception ex)
+//                 {
+//                     await session.AbortTransactionAsync(cancellationToken);
+//                     return new ApiResponse<CrmAutoTicketAllotmentDto>(null, "ERROR", ex.Message, "FAILURE");
+//                 }
+//             }
+//
+//             private string? GetPriorityTicketId(string? createdBy, string sessionId)
+// {
+//     var ticketPriorities = context.MstSystemUser
+//         .AsQueryable()
+//         .Where(x => x.UserId == createdBy)
+//         .Select(x => x.SupportActivityStatuss)
+//         .FirstOrDefault();
+//
+//     if (ticketPriorities?.PriorityTicketTransferStatus == true)
+//     {
+//         // Logic for "TICKET_TRANSFER" can be added here if needed
+//         return context.CrmSupportTicket
+//                          .AsQueryable()
+//                          .Where(x => x.TicketOwner == createdBy && x.TicketTransferSystemCode == "TICKET_TRANSFER" &&
+//                                      x.LastActivitySessionId != sessionId).
+//                          Where(x=> x.LastActivitySystemStatusId!="TICKET_CLOSE" || x.LastActivitySystemStatusId!="TICKET_SOLVED")
+//                          .Select(x => x.TicketId)
+//                          .FirstOrDefault();
+//     }
+//     if (ticketPriorities is { PriorityShuffleSelfStatus: true, PriorityShuffleSelfDetail: not null })
+//     {
+//         while (true) // Loop to retry if ticketId is null
+//         {
+//             var shuffleIndexCounter = context.CrmSupportPriorityLog
+//                 .AsQueryable()
+//                 .FirstOrDefault(x => x.UserId == createdBy);
+//             int shuffleIndexStart = 0;
+//             if (shuffleIndexCounter == null)
+//             {
+//                 shuffleIndexStart++;
+//             }
+//             else if (shuffleIndexCounter.CurrentCount >= shuffleIndexCounter.Count)
+//             {
+//                 shuffleIndexStart = shuffleIndexCounter?.ShuffleIndex ?? 1;
+//                 shuffleIndexStart++;
+//             }
+//             var shuffleDetails = ticketPriorities.PriorityShuffleSelfDetail
+//                 .Where(x => x.ShuffleIndex == shuffleIndexStart)
+//                 .OrderBy(x => x.ShuffleIndex)
+//                 .ToList();
+//             if (!shuffleDetails.Any())
+//             {
+//                 shuffleIndexStart = 1;
+//                 shuffleDetails = ticketPriorities.PriorityShuffleSelfDetail
+//                     .Where(x => x.ShuffleIndex == shuffleIndexStart)
+//                     .OrderBy(x => x.ShuffleIndex)
+//                     .ToList();
+//             }
+//             foreach (var ticketId in shuffleDetails
+//                 .Select(shuffle => ProcessShuffleDetail(createdBy, shuffle, sessionId))
+//                 .Where(ticketId => !string.IsNullOrEmpty(ticketId)))
+//             {
+//                 if (ticketId != null)
+//                 {
+//                     return ticketId; // Return the ticket ID if found
+//                 }
+//             }
+//             // If a valid ticketId wasn't found, continue to the next shuffle index
+//             shuffleIndexStart++;
+//         }
+//     }
+//     return null;
+// }
+//
+//             // private string? GetPriorityTicketId(string? createdBy, string sessionId)
+//             // {
+//             //     var ticketPriorities = context.MstSystemUser
+//             //         .AsQueryable()
+//             //         .Where(x => x.UserId == createdBy)
+//             //         .Select(x => x.SupportActivityStatuss)
+//             //         .FirstOrDefault();
+//             //
+//             //     if (ticketPriorities?.PriorityTicketTransferStatus == true)
+//             //     {
+//             //         // Logic for "TICKET_TRANSFER" can be added here if needed
+//             //     }
+//             //
+//             //     if (ticketPriorities is { PriorityShuffleSelfStatus: true, PriorityShuffleSelfDetail: not null })
+//             //     {
+//             //         var shuffleIndexCounter = context.CrmSupportPriorityLog
+//             //             .AsQueryable()
+//             //             .FirstOrDefault(x => x.UserId == createdBy);
+//             //         EVEN:
+//             //         int shuffleIndexStart = shuffleIndexCounter?.ShuffleIndex ?? 1;
+//             //
+//             //         if (shuffleIndexCounter != null && shuffleIndexCounter.CurrentCount >= shuffleIndexCounter.Count)
+//             //         {
+//             //             shuffleIndexStart++;
+//             //         }
+//             //
+//             //         var shuffleDetails = ticketPriorities.PriorityShuffleSelfDetail
+//             //             .Where(x => x.ShuffleIndex == shuffleIndexStart)
+//             //             .OrderBy(x => x.ShuffleIndex)
+//             //             .ToList();
+//             //
+//             //         if (!shuffleDetails.Any())
+//             //         {
+//             //             shuffleIndexStart = 1;
+//             //             shuffleDetails = ticketPriorities.PriorityShuffleSelfDetail
+//             //                 .Where(x => x.ShuffleIndex == shuffleIndexStart)
+//             //                 .OrderBy(x => x.ShuffleIndex)
+//             //                 .ToList();
+//             //         }
+//             //
+//             //         foreach (var ticketId in shuffleDetails.Select(shuffle => ProcessShuffleDetail(createdBy, shuffle, sessionId))
+//             //                      .Where(ticketId => !string.IsNullOrEmpty(ticketId)))
+//             //         {
+//             //             if (ticketId != null)
+//             //             {
+//             //                 return ticketId;
+//             //
+//             //             }
+//             //             else
+//             //             {
+//             //                 goto EVEN;
+//             //             }
+//             //
+//             //
+//             //         }
+//             //     }
+//             //
+//             //     return null;
+//             //     //return GetTicketByPriority(createdBy, sessionId);
+//             // }
+//
+//             private string? ProcessShuffleDetail(string? createdBy, priorityShuffleSelfDetail shuffle, string sessionId)
+//             {
+//                 var priorityLogStatus = context.CrmSupportPriorityLog.AsQueryable().FirstOrDefault(x => x.UserId == createdBy);
+//                 string ticketId=FindTicketWithPriority(shuffle.SupportActivityTypeId, sessionId);
+//                 // if (ticketId != null)
+//                 // {
+//                     if (priorityLogStatus == null)
+//                     {
+//                         InsertNewPriorityLog(createdBy, shuffle);
+//                     }
+//                     else if (priorityLogStatus.CurrentCount >= priorityLogStatus.Count)
+//                     {
+//                         UpdatePriorityLog(priorityLogStatus, shuffle);
+//                     }
+//                     else
+//                     {
+//                         IncrementPriorityLogCount(priorityLogStatus);
+//                     }
+//                 //}
+//
+//                 return ticketId;
+//                 //return FindTicketWithPriority(shuffle.SupportActivityTypeId, sessionId);
+//             }
+//
+//             private void InsertNewPriorityLog(string? createdBy, priorityShuffleSelfDetail shuffle)
+//             {
+//                 var newLog = new CrmSupportPriorityLogEntity
+//                 {
+//                     PriorityLogId = Guid.NewGuid().ToString(),
+//                     UserId = createdBy,
+//                     ActivityTypeId = shuffle.SupportActivityTypeId,
+//                     ShuffleIndex = shuffle.ShuffleIndex,
+//                     CurrentCount = 1,
+//                     Count = shuffle.Count
+//                 };
+//                 context.CrmSupportPriorityLog.InsertOne(newLog);
+//             }
+//
+//             private void UpdatePriorityLog(CrmSupportPriorityLogEntity priorityLogStatus, priorityShuffleSelfDetail shuffle)
+//             {
+//                 var filter = Builders<CrmSupportPriorityLogEntity>.Filter.Eq(x => x.UserId, priorityLogStatus.UserId);
+//                 var update = Builders<CrmSupportPriorityLogEntity>.Update
+//                     .Set(x => x.Count, shuffle.Count)
+//                     .Set(x => x.ActivityTypeId, shuffle.SupportActivityTypeId)
+//                     .Set(x => x.CurrentCount, 1)
+//                     .Set(x => x.ShuffleIndex, shuffle.ShuffleIndex);
+//                 context.CrmSupportPriorityLog.UpdateOne(filter, update);
+//             }
+//
+//             private void IncrementPriorityLogCount(CrmSupportPriorityLogEntity priorityLogStatus)
+//             {
+//                 var filter = Builders<CrmSupportPriorityLogEntity>.Filter.Eq(x => x.UserId, priorityLogStatus.UserId);
+//                // int currentCounts =Convert.ToInt16(priorityLogStatus.CurrentCount)+1;
+//                 var update = Builders<CrmSupportPriorityLogEntity>.Update
+//                     .Inc(x => x.CurrentCount, 1);
+//                 context.CrmSupportPriorityLog.UpdateOne(filter, update);
+//             }
+//
+//             private string? FindTicketWithPriority(string priority, string sessionId)
+//             {
+//                 var ticketWithSkip = context.CrmSupportTicket
+//                     .AsQueryable()
+//                     .Where(x => x.LastActivityTypeId.Contains(priority) &&
+//                                 x.TicketCurrentWorkingStatus != "WORKING" &&
+//                                 x.LastActivitySessionId != sessionId &&
+//                                 (x.LastActivitySystemStatusId != "TICKET_CLOSE" && x.LastActivitySystemStatusId != "TICKET_SOLVED"))
+//                     .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
+//                     .Select(x => x.TicketId)
+//                     .FirstOrDefault();
+//
+//                 if (string.IsNullOrEmpty(ticketWithSkip))
+//                 {
+//                     var fallbackTicket = context.CrmSupportTicket
+//                         .AsQueryable()
+//                         .Where(x => x.LastActivityTypeId.Contains(priority) &&
+//                                     x.TicketCurrentWorkingStatus != "WORKING" &&
+//                                     x.LastActivitySessionId != sessionId &&
+//                                     (x.LastActivitySystemStatusId != "TICKET_CLOSE" && x.LastActivitySystemStatusId != "TICKET_SOLVED"))
+//                         .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
+//                         .Select(x => x.TicketId)
+//                         .FirstOrDefault();
+//                     return fallbackTicket;
+//                 }
+//
+//                 return ticketWithSkip;
+//             }
+//
+//             private string? GetTicketByPriority(string? createdBy, string sessionId)
+//             {
+//                 var ticketPriorities = context.MstSystemUser
+//                     .AsQueryable()
+//                     .Where(x => x.UserId == createdBy)
+//                     .SelectMany(x => x.SupportActivityStatus)
+//                     .OrderBy(x => x.Ranking)
+//                     .Select(priority => priority.SupportActivityTypeId)
+//                     .ToList();
+//
+//                 foreach (var priority in ticketPriorities)
+//                 {
+//                     var ticketId = FindTicketWithPriority(priority, sessionId);
+//                     if (!string.IsNullOrEmpty(ticketId))
+//                     {
+//                         return ticketId;
+//                     }
+//                 }
+//
+//                 return null;
+//             }
+//
+//             private ApiResponse<CrmAutoTicketAllotmentDto> CreateSuccessResponse(string ticketId)
+//             {
+//                 var crmAutoTicketAllotmentDto = new CrmAutoTicketAllotmentDto { TicketId = ticketId };
+//                 return new ApiResponse<CrmAutoTicketAllotmentDto>(crmAutoTicketAllotmentDto, "SESSION", "", "SUCCESS");
+//             }
+//
+//             private string? GetTicketId(string? createdBy, string transferSystemCode, string sessionId)
+//              {
+//                  return context.CrmSupportTicket
+//                          .AsQueryable()
+//                          .Where(x => x.TicketOwner == createdBy && x.TicketTransferSystemCode == transferSystemCode && x.LastActivitySessionId != sessionId).
+//                          Where(x=> x.LastActivitySystemStatusId!="TICKET_CLOSE" || x.LastActivitySystemStatusId!="TICKET_SOLVED")
+//                          .Select(x => x.TicketId)
+//                          .FirstOrDefault();
+//              }
+//         }
+//     }
+// }
+
+
+
 
 
 using AutoMapper;
@@ -874,7 +1179,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
                         return new ApiResponse<CrmAutoTicketAllotmentDto>(null, "SESSION", "Session is expired", "SESSION_EXPIRE");
                     }
                     var ticketId = GetPriorityTicketId(request.CreatedBy, request.SessionId) ?? "TICKET_NOT_AVAILABLE";
-                    session.CommitTransaction();
+                    await session.CommitTransactionAsync(cancellationToken);
                     return CreateSuccessResponse(ticketId);
                 }
                 catch (Exception ex)
@@ -885,15 +1190,22 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
             }
 
             private string? GetPriorityTicketId(string? createdBy, string sessionId)
-{
+            {
     var ticketPriorities = context.MstSystemUser
         .AsQueryable()
         .Where(x => x.UserId == createdBy)
         .Select(x => x.SupportActivityStatuss)
         .FirstOrDefault();
+
     if (ticketPriorities?.PriorityTicketTransferStatus == true)
     {
         // Logic for "TICKET_TRANSFER" can be added here if needed
+        string? ticketId = GetTicketId(createdBy, "TICKET_TRANSFER", sessionId);
+
+                    if (!string.IsNullOrEmpty(ticketId))
+                    {
+                        return ticketId;
+                    }
     }
     if (ticketPriorities is { PriorityShuffleSelfStatus: true, PriorityShuffleSelfDetail: not null })
     {
@@ -939,68 +1251,6 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
     }
     return null;
 }
-
-            // private string? GetPriorityTicketId(string? createdBy, string sessionId)
-            // {
-            //     var ticketPriorities = context.MstSystemUser
-            //         .AsQueryable()
-            //         .Where(x => x.UserId == createdBy)
-            //         .Select(x => x.SupportActivityStatuss)
-            //         .FirstOrDefault();
-            //
-            //     if (ticketPriorities?.PriorityTicketTransferStatus == true)
-            //     {
-            //         // Logic for "TICKET_TRANSFER" can be added here if needed
-            //     }
-            //
-            //     if (ticketPriorities is { PriorityShuffleSelfStatus: true, PriorityShuffleSelfDetail: not null })
-            //     {
-            //         var shuffleIndexCounter = context.CrmSupportPriorityLog
-            //             .AsQueryable()
-            //             .FirstOrDefault(x => x.UserId == createdBy);
-            //         EVEN:
-            //         int shuffleIndexStart = shuffleIndexCounter?.ShuffleIndex ?? 1;
-            //
-            //         if (shuffleIndexCounter != null && shuffleIndexCounter.CurrentCount >= shuffleIndexCounter.Count)
-            //         {
-            //             shuffleIndexStart++;
-            //         }
-            //
-            //         var shuffleDetails = ticketPriorities.PriorityShuffleSelfDetail
-            //             .Where(x => x.ShuffleIndex == shuffleIndexStart)
-            //             .OrderBy(x => x.ShuffleIndex)
-            //             .ToList();
-            //
-            //         if (!shuffleDetails.Any())
-            //         {
-            //             shuffleIndexStart = 1;
-            //             shuffleDetails = ticketPriorities.PriorityShuffleSelfDetail
-            //                 .Where(x => x.ShuffleIndex == shuffleIndexStart)
-            //                 .OrderBy(x => x.ShuffleIndex)
-            //                 .ToList();
-            //         }
-            //
-            //         foreach (var ticketId in shuffleDetails.Select(shuffle => ProcessShuffleDetail(createdBy, shuffle, sessionId))
-            //                      .Where(ticketId => !string.IsNullOrEmpty(ticketId)))
-            //         {
-            //             if (ticketId != null)
-            //             {
-            //                 return ticketId;
-            //
-            //             }
-            //             else
-            //             {
-            //                 goto EVEN;
-            //             }
-            //
-            //
-            //         }
-            //     }
-            //
-            //     return null;
-            //     //return GetTicketByPriority(createdBy, sessionId);
-            // }
-
             private string? ProcessShuffleDetail(string? createdBy, priorityShuffleSelfDetail shuffle, string sessionId)
             {
                 var priorityLogStatus = context.CrmSupportPriorityLog.AsQueryable().FirstOrDefault(x => x.UserId == createdBy);
@@ -1115,6 +1365,16 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
                 var crmAutoTicketAllotmentDto = new CrmAutoTicketAllotmentDto { TicketId = ticketId };
                 return new ApiResponse<CrmAutoTicketAllotmentDto>(crmAutoTicketAllotmentDto, "SESSION", "", "SUCCESS");
             }
+
+            private string? GetTicketId(string? createdBy, string transferSystemCode, string sessionId)
+             {
+                 return context.CrmSupportTicket
+                         .AsQueryable()
+                         .Where(x => x.TicketOwner == createdBy && x.TicketTransferSystemCode == transferSystemCode && x.LastActivitySessionId != sessionId).
+                         Where(x=> x.LastActivitySystemStatusId!="TICKET_CLOSE" || x.LastActivitySystemStatusId!="TICKET_SOLVED")
+                         .Select(x => x.TicketId)
+                         .FirstOrDefault();
+             }
         }
     }
 }

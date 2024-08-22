@@ -46,3 +46,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/obj/Release/net8.0/Whatsapp.SupportTicket.API.pdb
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/obj/Release/net8.0/Whatsapp.SupportTicket.API.genruntimeconfig.cache
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/obj/Release/net8.0/ref/Whatsapp.SupportTicket.API.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/obj/Release/net8.0/Whatsapp.SupportTicket.API.sourcelink.json

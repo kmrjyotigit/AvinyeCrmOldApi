@@ -336,6 +336,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.TicketTr
         public required string TicketTransferTo { get; set; }
         public string? ContactBookId { get; set; }
         public required string TransferReason { get; set; }
+        public string? TransferSystemCode { get; set; } = "TICKET_TRANSFER";
         public string? Priority { get; set; }
         public string? Remarks { get; set; }
         public string? ModifiedBy { get; set; }
