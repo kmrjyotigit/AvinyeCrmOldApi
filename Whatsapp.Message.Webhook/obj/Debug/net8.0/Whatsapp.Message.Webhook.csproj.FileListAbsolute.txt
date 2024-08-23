@@ -30,3 +30,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.Message.Webhook/obj/Debug/net8.0/Whatsapp.Message.Webhook.pdb
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.Message.Webhook/obj/Debug/net8.0/Whatsapp.Message.Webhook.genruntimeconfig.cache
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.Message.Webhook/obj/Debug/net8.0/ref/Whatsapp.Message.Webhook.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.Message.Webhook/obj/Debug/net8.0/Whatsapp.Message.Webhook.sourcelink.json

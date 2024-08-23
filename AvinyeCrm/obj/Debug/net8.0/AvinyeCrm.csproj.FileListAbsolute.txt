@@ -64,3 +64,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm/obj/Debug/net8.0/AvinyeCrm.pdb
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm/obj/Debug/net8.0/AvinyeCrm.genruntimeconfig.cache
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm/obj/Debug/net8.0/ref/AvinyeCrm.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm/obj/Debug/net8.0/AvinyeCrm.sourcelink.json

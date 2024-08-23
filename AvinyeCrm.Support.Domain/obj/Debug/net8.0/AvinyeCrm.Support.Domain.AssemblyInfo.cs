@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AvinyeCrm.Support.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+64e4c2d66215d46eb2965516b3c40b0d7b40d31a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+889cbaf6b4df00d6410a12e55582d9c1803aa6f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("AvinyeCrm.Support.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AvinyeCrm.Support.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

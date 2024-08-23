@@ -44,3 +44,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.MessageService.API/obj/Debug/net8.0/Whatsapp.MessageService.API.pdb
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.MessageService.API/obj/Debug/net8.0/Whatsapp.MessageService.API.genruntimeconfig.cache
 /Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.MessageService.API/obj/Debug/net8.0/ref/Whatsapp.MessageService.API.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.MessageService.API/obj/Debug/net8.0/Whatsapp.MessageService.API.sourcelink.json

@@ -16,7 +16,6 @@ namespace AvinyeCrm.Support.Application.Features.Management.ServiceStop.Commands
         public string? ServiceStopRemarks { get; set; }
         public string? ServiceStopActionType { get; set; }
         public string?SessionId { get; set; }
-        private string? ServiceStopLogId = Guid.NewGuid().ToString();
         internal class CreateServiceStopCommandHandler(ICrMDbContext applicationDbContext, IMapper mapper)
             : IRequestHandler<CreateServiceStopCommand, ApiResponse<string>>
         {
@@ -29,11 +28,11 @@ namespace AvinyeCrm.Support.Application.Features.Management.ServiceStop.Commands
                     var session = await client.StartSessionAsync(cancellationToken: cancellationToken);
                     session.StartTransaction();
                     try
-                    {
+                    {   serviceStop.ServiceStopLogId=Guid.NewGuid().ToString();
                         await applicationDbContext.ServiceStop.InsertOneAsync(session, serviceStop,
                             cancellationToken: cancellationToken);
                         await session.CommitTransactionAsync(cancellationToken);
-                        return new ApiResponse<string>(serviceStop.ServiceStopLogId?.ToString(), "Record Save successfully");
+                        return new ApiResponse<string>(serviceStop.ServiceStopLogId, "SAVE", "Ticket Created Successfully", "SUCCESS");
                     }
                     catch (Exception ex)
                     {

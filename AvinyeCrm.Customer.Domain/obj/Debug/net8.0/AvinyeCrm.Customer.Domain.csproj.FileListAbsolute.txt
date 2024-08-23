@@ -20,3 +20,4 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Customer.Domain/obj/Debug/net8.0/refint/AvinyeCrm.Customer.Domain.dll
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Customer.Domain/obj/Debug/net8.0/AvinyeCrm.Customer.Domain.pdb
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Customer.Domain/obj/Debug/net8.0/ref/AvinyeCrm.Customer.Domain.dll
+/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Customer.Domain/obj/Debug/net8.0/AvinyeCrm.Customer.Domain.sourcelink.json
