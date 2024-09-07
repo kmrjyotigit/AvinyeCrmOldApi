@@ -411,7 +411,8 @@ public class CreateTicketShortActivityCommand : IRequest<ApiResponse<string>>
     public byte? IsDeleted { get; set; } = 0;
     public string? CreatedBy { get; set; }
     public string? SessionId { get; set; }
-
+    public string? Email { get; set; }
+    public string? WorkLogUniqId { get; set; }
     internal class CreateTicketShortActivityCommandHandler(ICrMDbContext applicationDbContext, IMapper mapper,IHub sentryHub)
         : IRequestHandler<CreateTicketShortActivityCommand, ApiResponse<string>>
     {
@@ -466,7 +467,7 @@ public class CreateTicketShortActivityCommand : IRequest<ApiResponse<string>>
                 await ExecuteSupportTicketCommands(request, systemSessionDetails, activityId, activityStatusId, session, cancellationToken);
 
                 await SendMessageRequest(applicationDbContext, request, ticketDetail.ContactBookId, activityStatusId, ticketDetail.ContactNo, session, cancellationToken);
-
+                await new SupportTicketUserWorkLogCommand().SupportTicketUserWorkLogTicketActivity(applicationDbContext,session,cancellationToken,systemSessionDetails,request.WorkLogUniqId,request.TicketId,request.ActivityTypeId,activityStatusId,"SHORT_ACTIVITY",ticketDetail.ContactBookId,request.ContactId,request.OrganizationId,request.ChildOrganizationId,activityId);
                 await session.CommitTransactionAsync(cancellationToken).ConfigureAwait(false);
 
                 return new ApiResponse<string>(crmActivityEntity.ActivityId.ToString(), "Activity Saved", "Record saved successfully", "SUCCESS");

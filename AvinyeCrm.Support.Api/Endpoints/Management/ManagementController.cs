@@ -1,5 +1,6 @@
 using Asp.Versioning;
 using AvinyeCrm.Support.Application.Features.Management.ServiceStop.Commands.Add;
+using AvinyeCrm.Support.Application.Features.Management.ServiceStop.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -11,16 +12,16 @@ namespace AvinyeCrm.Support.Api.Endpoints.Management;
     [ApiController]
     public class ManagementController(IMediator mediator) : ControllerBase
     {
-        // [HttpGet]
-        // [EnableCors("CorsPolicyAny")]
-        // [ApiVersion("1.0")]
-        // [Route("api/v{version:apiVersion}/AllKnowledgeBaseCategory")]
-        // [ProducesResponseType(StatusCodes.Status200OK)]
-        // public async Task<IActionResult> GetBusinessType(ISender sender,[FromQuery]  AllKnowledgeBaseCategoryQuery getAllKnowledgeBaseCategoryQuery, CancellationToken cancellation)
-        // {
-        //     var result = await mediator.Send(getAllKnowledgeBaseCategoryQuery, cancellation);
-        //     return Ok(result);
-        // }
+        [HttpGet]
+        [EnableCors("CorsPolicyAny")]
+        [ApiVersion("1.0")]
+        [Route("api/v{version:apiVersion}/AllServiceStopQuery")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetServiceStopQuery(ISender sender,[FromQuery]  AllServiceStopQuery allServiceStopQuery, CancellationToken cancellation)
+        {
+            var result = await mediator.Send(allServiceStopQuery, cancellation);
+            return Ok(result);
+        }
         //
         // [HttpGet]
         // [EnableCors("CorsPolicyAny")]

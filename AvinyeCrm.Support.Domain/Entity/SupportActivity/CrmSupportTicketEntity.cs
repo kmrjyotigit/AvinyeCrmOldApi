@@ -65,5 +65,6 @@ namespace AvinyeCrm.Support.Domain.Entity.SupportActivity
         [BsonElement("ticket_transfer_system_code")] public  string? TicketTransferSystemCode { get; set; }
         [BsonElement("ticket_transfer_datetime")] public DateTime? TicketTransferDatetime { get; set; }
         [BsonElement("whatsAppMessage")] public string? WhatsAppMessage { get; set; }
+        [BsonElement("indexDateTime")] public DateTime? IndexDateTime { get; set; }
     }
 }

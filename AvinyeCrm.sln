@@ -66,6 +66,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Webhook", "Webhook", "{1E35
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Whatsapp.Message.Webhook", "Whatsapp.Message.Webhook\Whatsapp.Message.Webhook.csproj", "{67084B8A-6BBD-4455-9F83-FA69845A1CBA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppHost1", "AppHost1\AppHost1.csproj", "{A03ED5E6-F379-47CA-AB1A-7FC5CF2E9035}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -132,6 +134,10 @@ Global
 		{67084B8A-6BBD-4455-9F83-FA69845A1CBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{67084B8A-6BBD-4455-9F83-FA69845A1CBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{67084B8A-6BBD-4455-9F83-FA69845A1CBA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A03ED5E6-F379-47CA-AB1A-7FC5CF2E9035}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A03ED5E6-F379-47CA-AB1A-7FC5CF2E9035}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A03ED5E6-F379-47CA-AB1A-7FC5CF2E9035}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A03ED5E6-F379-47CA-AB1A-7FC5CF2E9035}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{FB2C7033-CC87-45A3-B0FE-0C1108F8838C} = {FEF18399-0055-4BD9-8AE4-A2BE080FAC64}

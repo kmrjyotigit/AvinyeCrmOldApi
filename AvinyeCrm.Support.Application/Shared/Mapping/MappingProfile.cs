@@ -2,6 +2,7 @@
 using AvinyeCrm.Support.Application.Features.Address.Commands.Create;
 using AvinyeCrm.Support.Application.Features.Contact.Commands.QucikContact;
 using AvinyeCrm.Support.Application.Features.knowledgeBase.SupportChildCategory.Commands.Create;
+using AvinyeCrm.Support.Application.Features.Management.ServiceStop.Commands.Add;
 using AvinyeCrm.Support.Application.Features.Management.UserMaster.Commands.Create;
 using AvinyeCrm.Support.Application.Features.Master.BusinessTrade.Commands.Create;
 using AvinyeCrm.Support.Application.Features.Master.BusinessType.Commands.Create;
@@ -54,6 +55,7 @@ namespace AvinyeCrm.Support.Application.Shared.Mapping
               CreateMap<CreateOrganizationGroupCommand, CrmMstOrganizationGroupEntity>().ReverseMap();
 
             CreateMap<CreateIndustryCommand, CrmMstIndustryEntity>().ReverseMap();
+            CreateMap<CreateServiceStopCommand, ServiceStopEntity>().ReverseMap();
 
 
 

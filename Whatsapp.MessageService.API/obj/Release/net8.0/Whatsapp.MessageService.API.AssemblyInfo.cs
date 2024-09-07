@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Whatsapp.MessageService.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38b568da824c2dba1d730374a032a5de1afa4b6d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Whatsapp.MessageService.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Whatsapp.MessageService.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -306,6 +306,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.Workend
         public required string UserId { get; set; }
         public required string SessionId { get; set; }
         public string WorkEndType { get; set; } = "NOTHING";
+        public string? WorkLogUniqId { get; set; }
     }
 
     internal class CreateWorkEndActivityCommandHandler(ICrMDbContext applicationDbContext, IMapper mapper)
@@ -365,6 +366,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.Workend
             await statusUpdateCommand.UpdateTicketStatus(
                 applicationDbContext, session, cancellationToken, systemSessionDetails,
                 request.UserId, "WORK_END", request.TicketId);
+            await new SupportTicketUserWorkLogCommand().SupportTicketUserWorkLogTicketActivity(applicationDbContext,session,cancellationToken,systemSessionDetails,request.WorkLogUniqId,request.TicketId,"WORK_END","WORK_END","CLOSE_ACTIVITY","","","","","");
         }
 
         private async Task HandleDefaultWork(IClientSessionHandle session, CreateWorkEndActivityCommand request, SystemSessionDetail systemSessionDetails, CancellationToken cancellationToken)
@@ -383,9 +385,18 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.Workend
 
                 ticketActivityStatusId= activityStatusManage.SystemStatusActivityStatusCreateAccordingToActivityTypeWithProblem(request.TicketId,
                      applicationDbContext);
-            await supportTicketLastActivityUpdateCommand.TicketLastSystemActivity(applicationDbContext, session, cancellationToken, systemSessionDetails,
-                ticketActivityStatusId, systemSessionDetails.SessionId,request.TicketId);
-            var filterTicket = Builders<CrmSupportTicketEntity>.Filter.Where(x => x.TicketId == request.TicketId);
+                // if (!string.IsNullOrEmpty(ticketActivityStatusId))
+                // {
+                //
+                // }
+                if (!string.IsNullOrEmpty(ticketActivityStatusId))
+                {
+                    await supportTicketLastActivityUpdateCommand.TicketLastSystemActivity(applicationDbContext, session,
+                        cancellationToken, systemSessionDetails,
+                        ticketActivityStatusId, systemSessionDetails.SessionId, request.TicketId);
+                }
+
+                var filterTicket = Builders<CrmSupportTicketEntity>.Filter.Where(x => x.TicketId == request.TicketId);
             var updateTicket = Builders<CrmSupportTicketEntity>.Update
                 .Set(x => x.TicketCurrentWorkingDateTimeEnd, DateTime.Now)
                 .Set(x => x.TicketCurrentWorkingStatus, null);
@@ -408,6 +419,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.Workend
                 applicationDbContext, session, cancellationToken, systemSessionDetails,
                 request.TicketId, request.UserId, "SELF_TRANSFER", "", request.UserId, "NORMAL",
                 await GetActivityStatus(request.TicketId), await GetActivityType(request.TicketId), "SELF_TRANSFER", "");
+            await new SupportTicketUserWorkLogCommand().SupportTicketUserWorkLogTicketActivity(applicationDbContext,session,cancellationToken,systemSessionDetails,request.WorkLogUniqId,request.TicketId,"WORK_END","WORK_END","CLOSE_ACTIVITY","","","","","");
         }
 
         private async Task<string> GetActivityStatus(string ticketId)

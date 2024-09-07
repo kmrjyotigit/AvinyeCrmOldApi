@@ -1,6 +1,7 @@
 ﻿using Asp.Versioning;
 using AvinyeCrm.Support.Application.Features.Mis.Queries.Support.LiveTicket;
 using AvinyeCrm.Support.Application.Features.Mis.Queries.Support.TicketByActivityType;
+using AvinyeCrm.Support.Application.Features.Mis.Queries.Support.WorkLog;
 using AvinyeCrm.Support.Application.Features.Organization.Commands.QucikOrganization;
 using MediatR;
 using Microsoft.AspNetCore.Cors;
@@ -32,6 +33,8 @@ namespace AvinyeCrm.Support.Api.Endpoints.MIS.Support
             var result = await mediator.Send(ticketByActivityTypeQuery, cancellation);
             return Ok(result);
         }
+
+
 
 
     }

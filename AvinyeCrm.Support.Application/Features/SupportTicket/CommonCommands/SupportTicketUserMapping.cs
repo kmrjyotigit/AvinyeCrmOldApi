@@ -84,6 +84,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.CommonCommands
                     .Set(x => x.TicketTransferSystemCode, ticketTransferSystemCode)
                     .Set(x => x.TicketTransferReferenceId, ticketMappingId)
                     .Set(x => x.TicketTransferReason, ticketTransferReason)
+                    .Set(x => x.IndexDateTime,DateTime.Now)
                     .Set(x => x.TicketTransferDatetime, DateTime.Now);
 
                 await applicationDbContext.CrmSupportTicket

@@ -19,9 +19,15 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.CommonCommands
             CancellationToken cancellationToken,
             SystemSessionDetail systemSessionDetails,
             string lastActivityReason="",
-            string activityRemarks="")
+            string activityRemarks="",
+            string activityId="")
         {
-            var activityId = Guid.NewGuid().ToString();
+            if (string.IsNullOrEmpty(activityId))
+            {
+                activityId = Guid.NewGuid().ToString();
+            }
+
+
             var contactStatusQuery = applicationDbContext.CrmMstContactBook.AsQueryable();
 
             var contactStatus = string.Equals(contactBookReferenceType, "MOBILE_NO", StringComparison.CurrentCultureIgnoreCase)

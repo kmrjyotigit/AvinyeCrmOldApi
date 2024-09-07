@@ -57,7 +57,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.GetAllSho
                 {
                     CrmSupportShortActivityDetailDto crmSupportShortActivityDetail =
                         new CrmSupportShortActivityDetailDto();
-                    crmSupportShortActivityDetail.ActivityHeading = crmAllActivitySolution.ActivityRemarks;
+                    crmSupportShortActivityDetail.ActivityHeading = crmAllActivitySolution.ActivityRemarks??"";
                     crmSupportShortActivityDetail.ActivityStatus = crmAllActivitySolution.LastActivityStatusId;
                     crmSupportShortActivityDetail.ActivityTime = crmAllActivitySolution.LastActivityDateTime;
 

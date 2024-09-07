@@ -332,7 +332,8 @@ namespace Whatsapp.SupportTicket.API.Service
                 TicketCreateSource = "WEBAPP_WHATSAPP",
                 TicketOwner = null,
                 TicketTransferReferenceId = null,
-                WhatsAppMessage = message
+                WhatsAppMessage = message,
+                IndexDateTime=DateTime.Now,
             };
             await whatsappDbContext.CrmSupportTicketEntity.InsertOneAsync(session, newTicket);
             WhatsAppMessageLog whatsAppMessageLog = new WhatsAppMessageLog
@@ -356,6 +357,10 @@ namespace Whatsapp.SupportTicket.API.Service
 
         private async Task UpdateTicketActivity(IClientSessionHandle session, string ticketId,string message,string requestMobileNo,string contactBookId)
         {
+            try
+            {
+
+
             var filterTicket = Builders<CrmSupportTicketEntity>.Filter.Eq(x => x.TicketId, ticketId);
             var updateTicketActivity = Builders<CrmSupportTicketEntity>.Update
                 .Set(x => x.LastActivityById, "e7a1a805-73ca-4254-aea9-54fdsdf35364")
@@ -364,19 +369,30 @@ namespace Whatsapp.SupportTicket.API.Service
                 .Set(x => x.LastActivitySystemTypeId, "NOT_ASSIGN")
                 .Set(x => x.LastActivityTypeId, "NOT_ASSIGN")
                 .Set(x=>x.WhatsAppMessage,message)
+                .Set(x=>x.IndexDateTime,DateTime.Now)
                 .Set(x => x.LastActivityDateTime, DateTime.Now);
             await whatsappDbContext.CrmSupportTicketEntity.UpdateOneAsync(session, filterTicket, updateTicketActivity);
 
-            var parentMessageId = whatsappDbContext.WhatsAppMessageLogEntity.AsQueryable()
-                .Where(x => x.MessageFrom == requestMobileNo && x.TicketId == ticketId).Select(x => x.MessageLogId)
-                .FirstOrDefault()!.OrderDescending();
+            // var parentMessageId = whatsappDbContext.WhatsAppMessageLogEntity.AsQueryable()
+            //     .Where(x => x.MessageFrom == requestMobileNo && x.TicketId == ticketId).Select(x => x.MessageLogId)
+            //     .FirstOrDefault()!.OrderDescending();
+            var parentMessageId = whatsappDbContext.WhatsAppMessageLogEntity
+                .AsQueryable()
+                .Where(x => x.MessageFrom == requestMobileNo && x.TicketId == ticketId)
+                .OrderByDescending(x => x.MessageLogId) // Ensure you get the latest message first
+                .Select(x => x.MessageLogId)
+                .FirstOrDefault();
+            // if (parentMessageId != null)
+            // {
+            //
+            // }
             WhatsAppMessageLog whatsAppMessageLog = new WhatsAppMessageLog
             {
                 MessageLogId =Guid.NewGuid().ToString(),
                 TicketId = ticketId,
                 MessageFrom = requestMobileNo,
                 PhoneNoId="1234567890",
-                ParentMessageId = parentMessageId.ToString(),
+                ParentMessageId = parentMessageId?.ToString(),
                 MessageType = "TEXT",
                 MessageText = message,
                 UserId="e7a1a805-73ca-4254-aea9-54fdsdf35364",
@@ -384,6 +400,12 @@ namespace Whatsapp.SupportTicket.API.Service
                 MessageSource = "CUSTOMER"
             };
             await whatsappDbContext.WhatsAppMessageLogEntity.InsertOneAsync(session, whatsAppMessageLog);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
 
         }
 

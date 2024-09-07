@@ -11,7 +11,6 @@ namespace AvinyeCrm.Support.Application.Features.Management.ServiceStop.Commands
     {
         public string? OrganizationId { get; set; }
         public string? ServiceStopBy { get; set; }
-        public DateTime? ServiceStopDate { get; set; }
         public string? ServiceStopReason { get; set; }
         public string? ServiceStopRemarks { get; set; }
         public string? ServiceStopActionType { get; set; }
@@ -24,6 +23,8 @@ namespace AvinyeCrm.Support.Application.Features.Management.ServiceStop.Commands
             {
                 
                     var serviceStop = mapper.Map<ServiceStopEntity>(request);
+                    serviceStop.ServiceStopLogId = Guid.NewGuid().ToString();
+                    serviceStop.ServiceStopDate = DateTime.Now;
                     var client = new MongoClient(applicationDbContext.ConnectionStrings);
                     var session = await client.StartSessionAsync(cancellationToken: cancellationToken);
                     session.StartTransaction();

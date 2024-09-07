@@ -66,6 +66,6 @@ public interface ICrMDbContext
     IMongoCollection<CrmSupportPriorityLogEntity> CrmSupportPriorityLog { get; set; }
     IMongoCollection<WhatsAppMessageLog> WhatsAppMessageLog { get; set; }
     IMongoCollection<ServiceStopEntity> ServiceStop { get; set; }
-    // IMongoCollection<CrmContactBookEntity> ContactBook { get; set; }
-    // IMongoCollection<CrmSupPrefix> CrmSupPrefix { get; set; }
+    IMongoCollection<SpamCommunicationEntity> SpamCommunicationEntity { get; set; }
+    IMongoCollection<UserTicketWorkLogActivity> UserTicketWorkLogActivity { get; set; }
 }

@@ -48,6 +48,7 @@
       <Compile Remove="Features\Support\**" />
       <Compile Remove="Features\Utility\Commands\SupportTicketWorkLog\SupportTicketWorkLogUtility.cs" />
       <Compile Remove="Features\Master\Inventory\**" />
+      <Compile Remove="Features\Management\SpamCommunication\**" />
     </ItemGroup>
 
     <ItemGroup>
@@ -56,6 +57,7 @@
       <EmbeddedResource Remove="Features\communication\**" />
       <EmbeddedResource Remove="Features\Support\**" />
       <EmbeddedResource Remove="Features\Master\Inventory\**" />
+      <EmbeddedResource Remove="Features\Management\SpamCommunication\**" />
     </ItemGroup>
 
     <ItemGroup>
@@ -64,6 +66,7 @@
       <None Remove="Features\communication\**" />
       <None Remove="Features\Support\**" />
       <None Remove="Features\Master\Inventory\**" />
+      <None Remove="Features\Management\SpamCommunication\**" />
     </ItemGroup>
 
     <ItemGroup>

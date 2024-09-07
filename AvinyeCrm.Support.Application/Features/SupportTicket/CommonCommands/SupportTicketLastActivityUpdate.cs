@@ -38,6 +38,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.CommonCommands
                     .Set(x => x.LastActivitySystemTypeId, lastActivitySystemTypeId)
                     .Set(x => x.LastActivitySystemStatusId, lastActivityStatusId)
                     .Set(x => x.LastActivitySessionId, lastActivitySessionId)
+                    .Set(x => x.IndexDateTime,DateTime.Now)
                     .Set(x => x.LastActivityDateTime, DateTime.UtcNow);
 
                 await applicationDbContext.CrmSupportTicket.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);
@@ -77,6 +78,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.CommonCommands
                     .Set(x => x.LastActivitySystemStatusId, lastActivitySystemStatusId)
                     .Set(x => x.LastActivityStatusId, lastActivitySystemStatusId)
                     .Set(x => x.LastActivitySessionId, lastActivitySessionId)
+                    .Set(x => x.IndexDateTime,DateTime.Now)
                     .Set(x => x.LastActivityDateTime, DateTime.UtcNow);
 
                 await applicationDbContext.CrmSupportTicket.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);

@@ -341,7 +341,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.TicketTr
         public string? Remarks { get; set; }
         public string? ModifiedBy { get; set; }
         public string? SessionId { get; set; }
-
+public string? WorkLogUniqId { get; set; }
         internal class CreateTicketTransferCommandHandler(ICrMDbContext applicationDbContext, IMapper mapper,IHub sentryHub)
             : IRequestHandler<CreateTicketTransferCommand, ApiResponse<string>>
         {
@@ -373,6 +373,13 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.TicketTr
 
                     var activityId = await CreateActivityAsync(request, session, cancellationToken, systemSessionDetails);
                     await CreateTicketMappingAndLogAsync(request, session, cancellationToken, systemSessionDetails, activityId);
+                    if (request.ModifiedBy != request.TicketTransferTo)
+                    {
+                        await new SupportTicketUserWorkLogCommand().SupportTicketUserWorkLogTicketActivity(
+                            applicationDbContext, session, cancellationToken, systemSessionDetails,
+                            request.WorkLogUniqId, request.TicketId, "TICKET_TRANSFER", "WORK_START", "SHORT_ACTIVITY",
+                            request.ContactBookId, request.ContactBookId, "", "", activityId);
+                    }
 
                     await session.CommitTransactionAsync(cancellationToken);
 
@@ -403,10 +410,40 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.TicketTr
             private async Task<string> CreateActivityAsync(CreateTicketTransferCommand request, IClientSessionHandle session, CancellationToken cancellationToken, SystemSessionDetail systemSessionDetails)
             {
                 var supportTicketAddActivityCommand = new SupportTicketAddActivityCommand();
+
+                var ticketTransferTo = applicationDbContext.MstSystemUser
+                    .AsQueryable().FirstOrDefault(x => x.UserId == request.TicketTransferTo)
+                    ?.FirstName;
+                var ticketTransferFrom = applicationDbContext.MstSystemUser
+                    .AsQueryable().FirstOrDefault(x => x.UserId == request.ModifiedBy)
+                    ?.FirstName;
+
+                string _Message=string.Empty;
+                if (request.TicketTransferTo == request.ModifiedBy)
+                {
+
+                    _Message = "Self Transfer by " + ticketTransferTo;
+
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(request.TransferReason))
+                    {
+                        _Message = "Ticket Transfer to " + ticketTransferTo + " by " + ticketTransferFrom + " :" +
+                                   request.TransferReason;
+                    }
+                    else
+                    {
+                        _Message = "Ticket Transfer to " + ticketTransferTo + " by " + ticketTransferFrom + " :" +
+                                   request.TransferReason;
+                    }
+                }
+
+
                 return await supportTicketAddActivityCommand.CreateActivity(
                     applicationDbContext, request.ContactBookId, "CONTACT_ID",
                     request.TicketId, "WORK_START", "TICKET_TRANSFER", "SYSTEM_WEB_APP",
-                    session, cancellationToken, systemSessionDetails, request.TransferReason);
+                    session, cancellationToken, systemSessionDetails, request.TransferReason,_Message);
             }
 
             private async Task CreateTicketMappingAndLogAsync(CreateTicketTransferCommand request, IClientSessionHandle session, CancellationToken cancellationToken, SystemSessionDetail systemSessionDetails, string activityId)
@@ -416,7 +453,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.TicketTr
                     applicationDbContext, session, cancellationToken, systemSessionDetails,
                     request.TicketId, request.TicketTransferTo, "TRANSFER", request.Remarks,
                     request.ModifiedBy, request.Priority, "WORK_START", "TICKET_TRANSFER",
-                    "TICKET_TRANSFER", request.TransferReason);
+                   request.TransferSystemCode, request.TransferReason);
 
                 var supportTicketWorkLogCommand = new SupportTicketWorkLogCommand();
                 await supportTicketWorkLogCommand.TicketWorkLog(

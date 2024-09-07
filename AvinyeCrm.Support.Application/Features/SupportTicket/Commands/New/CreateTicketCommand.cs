@@ -575,7 +575,8 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.New
                     LastActivitySessionId = systemSessionDetails.SessionId,
                     FinancialYearId = systemSessionDetails.FinancialYearId,
                     TicketOwner = null,
-                    TicketTransferReferenceId = null
+                    TicketTransferReferenceId = null,
+                    IndexDateTime = DateTime.Now,
                 };
 
                 await _applicationDbContext.CrmSupportTicket.InsertOneAsync(session, ticket,

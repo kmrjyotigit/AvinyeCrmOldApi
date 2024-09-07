@@ -34,6 +34,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.Activity
         public string? CreatedBy { get; set; }
         public string? SessionId { get; set; }
         public string? ContactPersonOther { get; set; }
+        public string? WorkLogUniqId { get; set; }
     }
 
     internal class CreateTicketActivityCommandHandler(ICrMDbContext applicationDbContext, IMapper mapper)
@@ -94,7 +95,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.Activity
                 var supportTicketWorkingStatusUpdateCommand = new SupportTicketWorkingStatusUpdateCommand();
                 await supportTicketWorkingStatusUpdateCommand.UpdateTicketStatus(applicationDbContext, session, cancellationToken, systemSessionDetails,
                     request.CreatedBy, "WORK_END", request.TicketId);
-
+                await new SupportTicketUserWorkLogCommand().SupportTicketUserWorkLogTicketActivity(applicationDbContext,session,cancellationToken,systemSessionDetails,request.WorkLogUniqId,request.TicketId,request.ActivityTypeId,activityStatusId,"PROBLEM_DETAILS",contactBookId,request.ContactId,request.OrganizationId,request.ChildOrganizationId,activityId);
                 await session.CommitTransactionAsync(cancellationToken);
                 return new ApiResponse<string>(ticketIssueGlobalId, "Save", "Record saved successfully", "SUCCESS");
             }

@@ -51,6 +51,22 @@ namespace AvinyeCrm.Support.Application.Features.Management.UserMaster.Commands.
                     await applicationDbContext.CrmSupportTicket.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);
                     //await supportTicketWorkingStatusUpdateCommand.ResetTicketStatusAsync(applicationDbContext, session, ticket.TicketId,request.CreatedBy, cancellationToken);
                 }
+
+                var ticketStatusWorkLog = applicationDbContext.UserTicketWorkLogActivity.AsQueryable()
+                    .Where(x => x.UserId == request.CreatedBy && x.CurrentStatus == "OPEN")
+                    .Select(x => new{ x.TicketId}).ToList();
+                foreach (var ticket in ticketStatusWorkLog)
+                {
+                    var filter = Builders<UserTicketWorkLogActivity>.Filter.Eq(x => x.TicketId, ticket.TicketId);
+                    var update = Builders<UserTicketWorkLogActivity>.Update
+                        .Set(x => x.CurrentStatus, "CLOSED")
+                        .Set(x => x.CloseMode,"LOGOUT_CLOSE")
+                        .Set(x => x.WorkActivityEndDateTime,DateTime.Now);
+
+                    await applicationDbContext.UserTicketWorkLogActivity.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);
+                }
+
+
                 var workLogCommand = new SupportTicketWorkLogCommand();
                 await workLogCommand.UpdateExistingWorkLogOutAsync(
                     applicationDbContext, session, cancellationToken, systemSessionDetails);

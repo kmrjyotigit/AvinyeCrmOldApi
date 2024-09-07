@@ -55,16 +55,12 @@ internal class AllOrganizationQueryHandler(
             select new ServiceStopDto
             {
                 ServiceStopLogId = serviceStop.ServiceStopLogId,
-                // PrimaryMobileNo = organization.PrimaryMobileNo,
-                // OwnerName = organization.OwnerName,
-                // PrimaryEmailId = organization.PrimaryEmailId,
-                // OrganizationName = organization.OrganizationName,
-                // BusinessTrade = busTrade != null ? busTrade.BusinessTrade : "No organization found",
-                // BusinessType =  busType != null ? busType.BusinessType : "No organization found",
-                // OrganizationType =  orgType != null ? orgType.OrganizationType : "No organization found",
-                // Location = organization.Location,
-                // PinCode = organization.PinCode,
-                // IsActive =organization.IsActive == 1 ? "Active" : "Deactive"
+                ServiceStopBy=userInfo.FirstName,
+                ServiceStopDate=serviceStop.ServiceStopDate,
+                ServiceStopReason = serviceStop.ServiceStopReason.Replace("_"," "),
+                ServiceStopRemarks=serviceStop.ServiceStopRemarks,
+                IsActive =serviceStop.IsActive == 1 ? "Active" : "Deactive",
+                OrganizationName=org.OrganizationName,
             };
         _count = query.Count();
         var contactBooks = query

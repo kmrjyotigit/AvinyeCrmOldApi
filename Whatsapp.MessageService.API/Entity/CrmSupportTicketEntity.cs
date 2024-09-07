@@ -63,5 +63,7 @@ namespace Whatsapp.MessageService.API.Entity
         [BsonElement("ticket_transfer_reason")] public  string? TicketTransferReason { get; set; }
         [BsonElement("ticket_transfer_system_code")] public  string? TicketTransferSystemCode { get; set; }
         [BsonElement("ticket_transfer_datetime")] public DateTime? TicketTransferDatetime { get; set; }
+        [BsonElement("whatsAppMessage")] public string? WhatsAppMessage { get; set; }
+        [BsonElement("indexDateTime")] public DateTime? IndexDateTime { get; set; }
     }
 }

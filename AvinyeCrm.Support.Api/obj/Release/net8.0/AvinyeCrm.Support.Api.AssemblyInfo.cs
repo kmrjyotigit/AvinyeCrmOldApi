@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AvinyeCrm.Support.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+64e4c2d66215d46eb2965516b3c40b0d7b40d31a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38b568da824c2dba1d730374a032a5de1afa4b6d")]
 [assembly: System.Reflection.AssemblyProductAttribute("AvinyeCrm.Support.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AvinyeCrm.Support.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

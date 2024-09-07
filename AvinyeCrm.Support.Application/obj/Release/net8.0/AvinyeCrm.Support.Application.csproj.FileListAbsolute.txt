@@ -36,5 +36,5 @@
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/bin/Release/net8.0/System.IO.Pipelines.dll
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/bin/Release/net8.0/Microsoft.AspNetCore.Connections.Abstractions.dll
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/obj/Release/net8.0/Sentry.Attributes.cs
-/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/obj/Release/net8.0/AvinyeCrm.Support.Application.csproj.AssemblyReference.cache
 /Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/obj/Release/net8.0/AvinyeCrm.Support.Application.sourcelink.json
+/Users/Project/Avinyaerp/CRM/Version1/API/AvinyeCrm.Support.Application/obj/Release/net8.0/AvinyeCrm.Support.Application.csproj.AssemblyReference.cache

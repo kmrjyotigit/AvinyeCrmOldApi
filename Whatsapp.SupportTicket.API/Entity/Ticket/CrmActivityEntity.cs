@@ -16,7 +16,7 @@ public class CrmActivityEntity:BaseEntity
     [BsonElement("organization_name")] public required string? OrganizationName { get; set; }
     [BsonElement("contact_person_id")] public  string? ContactPersonId { get; set; }
     [BsonElement("contact_person_name")] public  string? ContactPersonName { get; set; }
-    [BsonElement("contact_person_other_")] public  string? ContactPersonOther { get; set; }
+    [BsonElement("contact_person_other")] public  string? ContactPersonOther { get; set; }
     [BsonElement("activity_source_id")] public  string? ActivitySourceId { get; set; }
     [BsonElement("activity_remarks")] public  string? ActivityRemarks { get; set; }
     [BsonElement("activity_main_category_id")] public  string? ActivityMainCategoryId { get; set; }

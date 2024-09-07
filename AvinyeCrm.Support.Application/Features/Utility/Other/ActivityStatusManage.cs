@@ -79,26 +79,37 @@ public class ActivityStatusManage
             .Where(x => x.TicketId == TicketId)
             .ToList();
 
-        foreach (var issue in ticketIssues)
+        if (ticketIssues.Count != 0)
         {
-            noOfProblems++;
-            if (issue.LastActivityTypeId == "SOLVED")
+            foreach (var issue in ticketIssues)
             {
-                solvedCount++;
+                noOfProblems++;
+                if (issue.LastActivityTypeId == "SOLVED")
+                {
+                    solvedCount++;
+                }
+                else if (issue.LastActivityTypeId != "SOLVED")
+                {
+                    pendingProblemCount++;
+                }
             }
-            else if (issue.LastActivityTypeId != "SOLVED")
-            {
-                pendingProblemCount++;
-            }
-        }
 
-        if (pendingProblemCount == 0)
-        {
-            ticketLastStatusId = "TICKET_SOLVED";
+            if (pendingProblemCount == 0)
+            {
+                ticketLastStatusId = "TICKET_SOLVED";
+            }
+            else if (pendingProblemCount == 1)
+            {
+                ticketLastStatusId = "WORK_START";
+            }
+            else if (solvedCount < noOfProblems && solvedCount > 0)
+            {
+                ticketLastStatusId = "PARTIALLY_SOLVED";
+            }
         }
-        else if (solvedCount < noOfProblems && solvedCount > 0)
+        else
         {
-            ticketLastStatusId = "PARTIALLY_SOLVED";
+
         }
 
 

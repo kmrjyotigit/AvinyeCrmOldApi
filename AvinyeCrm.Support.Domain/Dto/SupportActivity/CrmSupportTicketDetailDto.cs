@@ -116,6 +116,8 @@ public class CrmSupportTicketHeaderDetailDto
     public DateTime? TicketTransferDatetime { get; set; }
     [JsonPropertyName("ticketTicketStatusSystemCode")]
     public string? TicketTicketStatusSystemCode { get; set; }
+    [JsonPropertyName("workLogUniqId")]
+    public string? WorkLogUniqId { get; set; }
 }
 
 public class CrmSupportTicketDetailAccordingContactDto

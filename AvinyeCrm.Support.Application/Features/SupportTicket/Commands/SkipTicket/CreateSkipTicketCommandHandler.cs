@@ -244,7 +244,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.SkipTick
         public required string CreatedBy { get; set; }
         public required string SessionId { get; set; }
         public DateTime? CreatedOn { get; set; } = DateTime.Now;
-
+        public string? WorkLogUniqId { get; set; }
         internal class CreateSkipTicketCommandHandler(
             ICrMDbContext applicationDbContext,
             IMapper mapper,
@@ -284,7 +284,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.SkipTick
                         applicationDbContext, request.ContactBookId, "CONTACT_ID", request.TicketId,
                         "WORK_PENDING", "TICKET_SKIP", "SYSTEM_WEB_APP", session, cancellationToken,
                         systemSessionDetails, request.SkipReason, request.SkipRemarks);
-
+                    await new SupportTicketUserWorkLogCommand().SupportTicketUserWorkLogTicketActivity(applicationDbContext,session,cancellationToken,systemSessionDetails,request.WorkLogUniqId,request.TicketId,"TICKET_SKIP","WORK_PENDING","SHORT_ACTIVITY",request.ContactBookId,"","","",activityId);
                     var commands = new (Func<Task> Action, string Description)[]
                     {
                         (async () => await new SupportTicketWorkLogCommand().TicketWorkLog(

@@ -1317,7 +1317,8 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
                                 x.TicketCurrentWorkingStatus != "WORKING" &&
                                 x.LastActivitySessionId != sessionId &&
                                 (x.LastActivitySystemStatusId != "TICKET_CLOSE" && x.LastActivitySystemStatusId != "TICKET_SOLVED"))
-                    .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
+                    // .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
+                    .OrderBy(x => new {  x.IndexDateTime })
                     .Select(x => x.TicketId)
                     .FirstOrDefault();
 
@@ -1329,7 +1330,8 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
                                     x.TicketCurrentWorkingStatus != "WORKING" &&
                                     x.LastActivitySessionId != sessionId &&
                                     (x.LastActivitySystemStatusId != "TICKET_CLOSE" && x.LastActivitySystemStatusId != "TICKET_SOLVED"))
-                        .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
+                        .OrderBy(x => new {  x.IndexDateTime })
+                        // .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
                         .Select(x => x.TicketId)
                         .FirstOrDefault();
                     return fallbackTicket;

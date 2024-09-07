@@ -427,7 +427,8 @@ public class CreateSupportTicket
                                 CreatedOn = DateTime.Now,
                                 TicketCreateSource = "WEBAPP_IVR",
                                 TicketOwner = null,
-                                TicketTransferReferenceId = null
+                                TicketTransferReferenceId = null,
+                                IndexDateTime = DateTime.Now,
                             };
                             await applicationDbContext.CrmSupportTicketEntity.InsertOneAsync(session, crmSupportTicket);
                         }
@@ -442,6 +443,7 @@ public class CreateSupportTicket
                                 .Set(x => x.LastActivitySystemStatusId, "WORK_PENDING")
                                 .Set(x => x.LastActivityTypeId, "NOT_ASSIGN")
                                 .Set(x => x.LastActivitySystemTypeId, "NOT_ASSIGN")
+                                .Set(x=>x.IndexDateTime,DateTime.Now)
                                 .Set(x => x.LastActivityDateTime, DateTime.Now);
                             await applicationDbContext.CrmSupportTicketEntity.UpdateOneAsync(session, filterTicketNotAssigned, updateTicketActivityNotAssigned);
                         }

@@ -426,6 +426,7 @@ public class CreateTicketSolutionActivityCommand : IRequest<ApiResponse<string>>
     public string? CreatedBy { get; set; }
     public string? SessionId { get; set; }
     public string? ContactPersonOther { get; set; }
+    public string? WorkLogUniqId { get; set; }
 
     internal class CreateTicketSolutionActivityCommandHandler(ICrMDbContext dbContext, IMapper mapper)
         : IRequestHandler<CreateTicketSolutionActivityCommand, ApiResponse<string>>
@@ -448,12 +449,15 @@ public class CreateTicketSolutionActivityCommand : IRequest<ApiResponse<string>>
 
                 var activityId = Guid.NewGuid().ToString();
                 var activityStatusId = GetActivityStatusId(request.ActivityTypeId);
-
+                var contactBook = dbContext.CrmSupportTicket.AsQueryable()
+                    .Where(x => x.TicketId == request.TicketId)
+                    .Select(x =>new{ x.ContactBookId,x.OrganizationId,x.ContactPersonId})
+                    .FirstOrDefault();
+                await new SupportTicketUserWorkLogCommand().SupportTicketUserWorkLogTicketActivity(dbContext,session,cancellationToken,systemSessionDetails,request.WorkLogUniqId,request.TicketId,request.ActivityTypeId,activityStatusId,"PROBLEM_DETAILS",contactBook.ContactBookId,request.ContactId,contactBook.OrganizationId,"",activityId);
                 await InsertSolutionActivityAsync(request, systemSessionDetails, activityId, activityStatusId, session, cancellationToken);
                 await UpdateTicketIssueAsync(request, activityStatusId, session, cancellationToken);
                 await UpdateSupportTicketAsync(request, activityId, activityStatusId, session, cancellationToken);
                 await HandleRelatedCommandsAsync(request, systemSessionDetails, activityId, activityStatusId, session, cancellationToken);
-
                 await session.CommitTransactionAsync(cancellationToken);
 
                 return new ApiResponse<string>(activityId, "Save", "Record Saved Successfully", "SUCCESS");
@@ -560,7 +564,7 @@ public class CreateTicketSolutionActivityCommand : IRequest<ApiResponse<string>>
             await supportTicketLastActivityUpdateCommand.TicketLastActivity(dbContext, session, cancellationToken, systemSessionDetails, request.CreatedBy, activityId, activityStatusId, request.ActivityTypeId, systemSessionDetails.SessionId, request.TicketId);
 
             var supportTicketAddActivityCommand = new SupportTicketAddActivityCommand();
-            activityId = await supportTicketAddActivityCommand.CreateActivity(dbContext, request.ContactBookId, "CONTACT_ID", request.TicketId, activityStatusId, request.ActivityTypeId, "SYSTEM_WEB_APP", session, cancellationToken, systemSessionDetails);
+            activityId = await supportTicketAddActivityCommand.CreateActivity(dbContext, request.ContactBookId, "CONTACT_ID", request.TicketId, activityStatusId, request.ActivityTypeId, "SYSTEM_WEB_APP", session, cancellationToken, systemSessionDetails,"","",activityId);
 
             var supportTicketCounterUpdateUtility = new SupportTicketCounterUpdateUtility();
             await supportTicketCounterUpdateUtility.UpdateCounterAccordingActivityType(dbContext, request.TicketId, request.ActivityTypeId, session, cancellationToken);

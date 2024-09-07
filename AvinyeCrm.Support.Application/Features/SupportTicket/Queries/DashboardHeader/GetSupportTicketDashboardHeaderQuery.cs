@@ -660,8 +660,28 @@ public class SupportTicketDashboardHeaderQuery : IRequest<CrmSupportTicketHeader
                 {
                     return null;
                 }
-
-                var crmLastActivityTypeUtility = new CrmLastActivityTypeUtility(cacheService);
+                string workLogUniqId=string.Empty;
+                SupportTicketUserWorkLogCommand supportTicketUserWorkLogCommand = new SupportTicketUserWorkLogCommand();
+                workLogUniqId=await supportTicketUserWorkLogCommand.SupportTicketUserWorkLogTicketOpen(applicationDbContext, session, cancellationToken, systemSessionDetails,ticket.TicketId);
+                if (workLogUniqId == "TICKET_ALL_READY_OPEN")
+                {
+                    var crmSupportTicketHeaderDetailDto = new CrmSupportTicketHeaderDetailDto
+                    {
+                        TicketLastActivityStatus = "TICKET_OPEN",
+                        TicketTicketStatusSystemCode="TICKET_OPEN",
+                        TicketNo = ticketOpenStatus.UserTicketCode,
+                        TicketCreateDate = ticketOpenStatus.TicketCurrentWorkingDateTimeStart,
+                        ContactPersonName = applicationDbContext.MstSystemUser
+                            .AsQueryable()
+                            .Where(x => x.UserId == ticketOpenStatus.TicketCurrentWorkingBy)
+                            .Select(x => x.FirstName)
+                            .FirstOrDefault()
+                    };
+                    return crmSupportTicketHeaderDetailDto;
+                }
+                else if (workLogUniqId !="")
+                {
+                      var crmLastActivityTypeUtility = new CrmLastActivityTypeUtility(cacheService);
                 var managementSystemUserUtility = new ManagementSystemUserUtility();
                 var crmMstContactPersonUtility = new CrmMstContactPersonUtility();
                 var crmMstOrganizationUtility = new CrmMstOrganizationUtility();
@@ -679,37 +699,52 @@ public class SupportTicketDashboardHeaderQuery : IRequest<CrmSupportTicketHeader
                     ? crmMstOrganizationUtility.GetOrganizationName(ticket.OrganizationId, applicationDbContext)
                     : ticket.OrganizationName;
 
-                string currentTicketSessionId = Guid.NewGuid().ToString();
-                var contactBasicInfo = new CrmSupportTicketHeaderDetailDto
+
+                    string currentTicketSessionId = Guid.NewGuid().ToString();
+                    var contactBasicInfo = new CrmSupportTicketHeaderDetailDto
+                    {
+                        TicketNo = ticket.UserTicketCode,
+                        TicketCreateDate = ticket.TicketCreateDate,
+                        TicketLastActivityDate = ticket.LastActivityDateTime,
+                        ContactPersonName = !string.IsNullOrEmpty(contactPerson)
+                            ? contactPerson
+                            : "No contact person found",
+                        OrganizationName = !string.IsNullOrEmpty(organizationName)
+                            ? organizationName
+                            : "No organization found",
+                        ContactBookId = ticket.ContactBookId,
+                        ContactPersonId = ticket.ContactPersonId,
+                        OrganizationId = ticket.OrganizationId,
+                        TicketLastActivityType = ticketLastActivityType,
+                        TicketLastActivityBy = ticketLastActivityBy,
+                        ContactNo = ticket.ContactNo,
+                        TicketLastActivityStatus = ticketLastActivityStatus,
+                        TicketId = ticket.TicketId,
+                        ProblemCount = ticket.ProblemCount,
+                        CurrentTicketSessionId = currentTicketSessionId,
+                        TicketTicketStatusSystemCode = ticket.LastActivityStatusId,
+                        WorkLogUniqId = workLogUniqId,
+                    };
+
+                    var supportTicketWorkLogCommand = new SupportTicketWorkLogCommand();
+                    await supportTicketWorkLogCommand.TicketWorkLog(applicationDbContext, session, cancellationToken,
+                        systemSessionDetails,
+                        request.UserId, "WORK_START", request.TicketId, "WORK_PENDING", "NOT_ASSIGN",
+                        ticketLastActivityStatus, ticketLastActivityType);
+
+                    var supportTicketWorkingStatusUpdateCommand = new SupportTicketWorkingStatusUpdateCommand();
+                    await supportTicketWorkingStatusUpdateCommand.UpdateTicketStatus(applicationDbContext, session,
+                        cancellationToken, systemSessionDetails,
+                        request.UserId, "WORK_START", request.TicketId);
+                    await session.CommitTransactionAsync(cancellationToken);
+
+                    return contactBasicInfo;
+                }
+                else
                 {
-                    TicketNo = ticket.UserTicketCode,
-                    TicketCreateDate = ticket.TicketCreateDate,
-                    TicketLastActivityDate = ticket.LastActivityDateTime,
-                    ContactPersonName = !string.IsNullOrEmpty(contactPerson) ? contactPerson : "No contact person found",
-                    OrganizationName = !string.IsNullOrEmpty(organizationName) ? organizationName : "No organization found",
-                    ContactBookId = ticket.ContactBookId,
-                    ContactPersonId = ticket.ContactPersonId,
-                    OrganizationId = ticket.OrganizationId,
-                    TicketLastActivityType = ticketLastActivityType,
-                    TicketLastActivityBy = ticketLastActivityBy,
-                    ContactNo = ticket.ContactNo,
-                    TicketLastActivityStatus = ticketLastActivityStatus,
-                    TicketId = ticket.TicketId,
-                    ProblemCount = ticket.ProblemCount,
-                    CurrentTicketSessionId = currentTicketSessionId,
-                    TicketTicketStatusSystemCode=ticket.LastActivityStatusId
-                };
+                    return null;
+                }
 
-                var supportTicketWorkLogCommand = new SupportTicketWorkLogCommand();
-                await supportTicketWorkLogCommand.TicketWorkLog(applicationDbContext, session, cancellationToken, systemSessionDetails,
-                    request.UserId, "WORK_START", request.TicketId, "WORK_PENDING", "NOT_ASSIGN", ticketLastActivityStatus, ticketLastActivityType);
-
-                var supportTicketWorkingStatusUpdateCommand = new SupportTicketWorkingStatusUpdateCommand();
-                await supportTicketWorkingStatusUpdateCommand.UpdateTicketStatus(applicationDbContext, session, cancellationToken, systemSessionDetails,
-                    request.UserId, "WORK_START", request.TicketId);
-                await session.CommitTransactionAsync(cancellationToken);
-
-                return contactBasicInfo;
             }
             catch (Exception ex)
             {
