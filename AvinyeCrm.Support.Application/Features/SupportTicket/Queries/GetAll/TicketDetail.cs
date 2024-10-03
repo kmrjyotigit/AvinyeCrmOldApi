@@ -1768,6 +1768,7 @@ public class AllSupportTicketQuery : IRequest<PaginatedList<CrmSupportTicketDeta
                         from contactG in contactBooks.DefaultIfEmpty()
                         join mySystemU in mySystemUser on myTicket.LastActivityById equals mySystemU.UserId into mySystemUs
                         from mySys in mySystemUs.DefaultIfEmpty()
+                        orderby myTicket.LastActivityDateTime descending
                         select new CrmSupportTicketDetailDto
                         {
                             TicketId = myTicket.TicketId,
@@ -1802,8 +1803,10 @@ public class AllSupportTicketQuery : IRequest<PaginatedList<CrmSupportTicketDeta
             {
                 query = request.SortColumn.ToLower() switch
                 {
-                    "ticketcreatedate" => request.SortOrder.ToLower() == "asc" ? query.OrderBy(q => q.TicketCreateDate) : query.OrderByDescending(q => q.TicketCreateDate),
-                    "ticketlastactivitydate" => request.SortOrder.ToLower() == "asc" ? query.OrderBy(q => q.TicketLastActivityDate) : query.OrderByDescending(q => q.TicketLastActivityDate),
+                    // "ticketcreatedate" => request.SortOrder.ToLower() == "asc" ? query.OrderBy(q => q.TicketCreateDate) : query.OrderByDescending(q => q.TicketCreateDate),
+                    // "ticketlastactivitydate" => request.SortOrder.ToLower() == "asc" ? query.OrderBy(q => q.TicketLastActivityDate) : query.OrderByDescending(q => q.TicketLastActivityDate),
+                    "ticketcreatedate" => request.SortOrder.ToLower() == "asc" ? query.OrderBy(q => q.TicketCreateDate) : query.OrderBy(q => q.TicketCreateDate),
+                    "ticketlastactivitydate" => request.SortOrder.ToLower() == "asc" ? query.OrderBy(q => q.TicketLastActivityDate) : query.OrderBy(q => q.TicketLastActivityDate),
                     _ => query
                 };
             }

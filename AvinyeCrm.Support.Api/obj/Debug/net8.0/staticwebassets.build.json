@@ -1,11 +1,12 @@
 {
   "Version": 1,
-  "Hash": "s2VQ9L309EAh1/k/+aFSvwKxEYMPzcsNdLxBR9D8ctQ=",
+  "Hash": "2xpuxdtYAUtLqUXpaLg0um1Dxqy60EKCa8HL3xSe81o=",
   "Source": "AvinyeCrm.Support.Api",
   "BasePath": "_content/AvinyeCrm.Support.Api",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
   "DiscoveryPatterns": [],
-  "Assets": []
+  "Assets": [],
+  "Endpoints": []
 }

@@ -13,5 +13,6 @@ public class MongoDatabaseConnection
         public string ConfigApiDetailEntityCollectionName { get; set; } = "ConfigApiDetail";
         public string CrmMstContactBookDetailEntityCollectionName { get; set; } = "CrmMstContactBookDetail";
         public string CrmCommunicationScheduleEntityCollectionName { get; set; } = "CrmCommunicationSchedule";
+        public string CrmSupportPriorityEntityCollectionName { get; set; } = "CrmSupportPriority";
 
 }

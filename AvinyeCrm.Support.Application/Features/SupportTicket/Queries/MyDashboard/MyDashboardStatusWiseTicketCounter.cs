@@ -27,9 +27,10 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyDashboa
             {
                 var client = new MongoClient(applicationDbContext.ConnectionStrings);
                 using var session = await client.StartSessionAsync(cancellationToken: cancellationToken);
-                session.StartTransaction();
                 try
                 {
+
+                    session.StartTransaction();
                     var systemCheck = new SystemSettingsSessionCheckUtility();
                     var systemSessionDetails = systemCheck.CheckSystemSession(applicationDbContext, request.CreatedBy, request.SessionId);
 

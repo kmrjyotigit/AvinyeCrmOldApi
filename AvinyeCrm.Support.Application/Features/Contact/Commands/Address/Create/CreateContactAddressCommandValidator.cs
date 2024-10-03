@@ -10,12 +10,6 @@ namespace AvinyeCrm.Support.Application.Features.Contact.Commands.Address.Create
             RuleFor(x => x.ContactPersonId)
                 .NotEmpty()
                 .NotNull().WithMessage("{PropertyName} is required");
-
-
-
-
-           
-
         }
     }
 }

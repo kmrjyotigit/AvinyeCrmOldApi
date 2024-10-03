@@ -422,6 +422,7 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.MyTicket;
 public class AllMyTicketQuery : IRequest<PaginatedList<CrmSupportTicketDetailDto>>
 {
     public string? FilterReference { get; set; }
+    public string? FilterReference1 { get; set; }
     public string? SearchColoum { get; init; }
     public string? SearchValue { get; init; }
     public string? SortColumn { get; init; }
@@ -493,6 +494,10 @@ public class AllMyTicketQuery : IRequest<PaginatedList<CrmSupportTicketDetailDto
                     if (solvedStatuses != null)
                     {
                         filters = filterBuilder.And(filters, filterBuilder.Nin("LastActivityStatusId", solvedStatuses));
+                    }
+                    if (request.FilterReference1 != null)
+                    {
+                        filters = filterBuilder.And(filters, filterBuilder.Eq("TicketTransferSystemCode", request.FilterReference1));
                     }
 
                     filters = filterBuilder.And(filters, filterBuilder.Eq("TicketOwner", request.FilterReference));

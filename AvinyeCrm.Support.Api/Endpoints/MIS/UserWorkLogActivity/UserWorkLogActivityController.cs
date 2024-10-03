@@ -1,4 +1,5 @@
 ﻿using Asp.Versioning;
+using AvinyeCrm.Support.Application.Features.Mis.Queries.Support.MisSuportWorkLog;
 using AvinyeCrm.Support.Application.Features.Mis.Queries.Support.UserWorkLog;
 using AvinyeCrm.Support.Application.Features.Mis.Queries.Support.UserWorkLogActivity;
 using AvinyeCrm.Support.Application.Features.Mis.Queries.Support.WorkLog;
@@ -32,6 +33,28 @@ namespace AvinyeCrm.Support.Api.Endpoints.MIS.UserWorkLogActivity
         public async Task<IActionResult> GetSupportUserWorkLogQuery(ISender sender, [FromQuery] GetSupportUserWorkLogQuery getSupportUserWorkLogQuery, CancellationToken cancellation)
         {
             var result = await mediator.Send(getSupportUserWorkLogQuery, cancellation);
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [EnableCors("CorsPolicyAny")]
+        [ApiVersion("1.0")]
+        [Route("api/v{version:apiVersion}/MisUserWorkLogQuery")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> MisSupportUserWorkLogQuery(ISender sender, [FromQuery] MisSupportWorkLogQueryMultiParam misSupportWorkLogQuery, CancellationToken cancellation)
+        {
+            var result = await mediator.Send(misSupportWorkLogQuery, cancellation);
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [EnableCors("CorsPolicyAny")]
+        [ApiVersion("1.0")]
+        [Route("api/v{version:apiVersion}/Mis/WorkLogReportMultiParam")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> WorkLogReportMultiParam(ISender sender, [FromQuery] MisSupportWorkLogQueryMultiParam misSupportWorkLogQuery, CancellationToken cancellation)
+        {
+            var result = await mediator.Send(misSupportWorkLogQuery, cancellation);
             return Ok(result);
         }
 

@@ -118,6 +118,10 @@ public class CrmSupportTicketHeaderDetailDto
     public string? TicketTicketStatusSystemCode { get; set; }
     [JsonPropertyName("workLogUniqId")]
     public string? WorkLogUniqId { get; set; }
+    [JsonPropertyName("serviceStopStatus")]
+    public bool? ServiceStopStatus { get; set; }
+    [JsonPropertyName("serviceStopReason")]
+    public string? ServiceStopReason { get; set; }
 }
 
 public class CrmSupportTicketDetailAccordingContactDto

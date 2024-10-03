@@ -1,11 +1,12 @@
 {
   "Version": 1,
-  "Hash": "3oyuh8S73nUkGXlixLClG2TsYkyq9Z2gf/hjnZl573s=",
+  "Hash": "vAgU6HtbJuXn1LrMIAK64nMtfheqvN4YbVoOamSG9Wg=",
   "Source": "Ivt.Hangfire",
   "BasePath": "_content/Ivt.Hangfire",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
   "DiscoveryPatterns": [],
-  "Assets": []
+  "Assets": [],
+  "Endpoints": []
 }

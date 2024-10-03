@@ -20,6 +20,7 @@ using AvinyeCrm.Support.Application.Features.Master.Profession.Commands.Create;
 using AvinyeCrm.Support.Application.Features.Master.SupportCategory.Commands.Create;
 using AvinyeCrm.Support.Application.Features.Master.SupportChildCategory.Commands.Create;
 using AvinyeCrm.Support.Application.Features.Organization.Commands.QucikOrganization;
+using AvinyeCrm.Support.Application.Features.PrioritySupport.Commands.Create;
 using AvinyeCrm.Support.Domain.Entity.Contact;
 using AvinyeCrm.Support.Domain.Entity.Master;
 using AvinyeCrm.Support.Domain.Entity.SystemManagement;
@@ -56,6 +57,7 @@ namespace AvinyeCrm.Support.Application.Shared.Mapping
 
             CreateMap<CreateIndustryCommand, CrmMstIndustryEntity>().ReverseMap();
             CreateMap<CreateServiceStopCommand, ServiceStopEntity>().ReverseMap();
+            CreateMap<CreatePrioritySupportCommand, CrmSupportPriorityEntity>().ReverseMap();
 
 
 

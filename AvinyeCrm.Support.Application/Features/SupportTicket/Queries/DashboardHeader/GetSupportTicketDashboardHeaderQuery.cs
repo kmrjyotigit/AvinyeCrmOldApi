@@ -557,8 +557,6 @@ public class SupportTicketDashboardHeaderQuery : IRequest<CrmSupportTicketHeader
         {
             var client = new MongoClient(applicationDbContext.ConnectionStrings);
             using var session = await client.StartSessionAsync(cancellationToken: cancellationToken);
-
-
             try
             {
                 session.StartTransaction();
@@ -633,7 +631,6 @@ public class SupportTicketDashboardHeaderQuery : IRequest<CrmSupportTicketHeader
                     var transferDetail = query.FirstOrDefault();
                     return transferDetail;
                 }
-
                 var ticket = applicationDbContext.CrmSupportTicket.AsQueryable()
                     .Where(x => x.TicketId == request.TicketId)
                     .Select(x => new
@@ -698,47 +695,61 @@ public class SupportTicketDashboardHeaderQuery : IRequest<CrmSupportTicketHeader
                 var organizationName = ticket.OrganizationId != null
                     ? crmMstOrganizationUtility.GetOrganizationName(ticket.OrganizationId, applicationDbContext)
                     : ticket.OrganizationName;
+               Boolean serviceStopStatus=false;
+               string serviceStopReason=string.Empty;
+               if (ticket.OrganizationId != null)
+               {
+                   var serviceStop = applicationDbContext.ServiceStop.AsQueryable()
+                       .Where(x => x.OrganizationId == ticket.OrganizationId).Select(x => new {x.ServiceStopReason,x.ServiceStopRemarks})
+                       .FirstOrDefault();
+                   if (serviceStop != null)
+                   {
+                       serviceStopStatus = true;
+                       serviceStopReason = serviceStop.ServiceStopReason+" :: "+serviceStop.ServiceStopRemarks;
+                   }
+               }
 
+               string currentTicketSessionId = Guid.NewGuid().ToString();
+                var contactBasicInfo = new CrmSupportTicketHeaderDetailDto
+                {
+                    TicketNo = ticket.UserTicketCode,
+                    TicketCreateDate = ticket.TicketCreateDate,
+                    TicketLastActivityDate = ticket.LastActivityDateTime,
+                    ContactPersonName = !string.IsNullOrEmpty(contactPerson)
+                        ? contactPerson
+                        : "No contact person found",
+                    OrganizationName = !string.IsNullOrEmpty(organizationName)
+                        ? organizationName
+                        : "No organization found",
+                    ContactBookId = ticket.ContactBookId,
+                    ContactPersonId = ticket.ContactPersonId,
+                    OrganizationId = ticket.OrganizationId,
+                    TicketLastActivityType = ticketLastActivityType,
+                    TicketLastActivityBy = ticketLastActivityBy,
+                    ContactNo = ticket.ContactNo,
+                    TicketLastActivityStatus = ticketLastActivityStatus,
+                    TicketId = ticket.TicketId,
+                    ProblemCount = ticket.ProblemCount,
+                    CurrentTicketSessionId = currentTicketSessionId,
+                    TicketTicketStatusSystemCode = ticket.LastActivityStatusId,
+                    WorkLogUniqId = workLogUniqId,
+                    ServiceStopStatus = serviceStopStatus,
+                    ServiceStopReason = serviceStopReason,
+                };
 
-                    string currentTicketSessionId = Guid.NewGuid().ToString();
-                    var contactBasicInfo = new CrmSupportTicketHeaderDetailDto
-                    {
-                        TicketNo = ticket.UserTicketCode,
-                        TicketCreateDate = ticket.TicketCreateDate,
-                        TicketLastActivityDate = ticket.LastActivityDateTime,
-                        ContactPersonName = !string.IsNullOrEmpty(contactPerson)
-                            ? contactPerson
-                            : "No contact person found",
-                        OrganizationName = !string.IsNullOrEmpty(organizationName)
-                            ? organizationName
-                            : "No organization found",
-                        ContactBookId = ticket.ContactBookId,
-                        ContactPersonId = ticket.ContactPersonId,
-                        OrganizationId = ticket.OrganizationId,
-                        TicketLastActivityType = ticketLastActivityType,
-                        TicketLastActivityBy = ticketLastActivityBy,
-                        ContactNo = ticket.ContactNo,
-                        TicketLastActivityStatus = ticketLastActivityStatus,
-                        TicketId = ticket.TicketId,
-                        ProblemCount = ticket.ProblemCount,
-                        CurrentTicketSessionId = currentTicketSessionId,
-                        TicketTicketStatusSystemCode = ticket.LastActivityStatusId,
-                        WorkLogUniqId = workLogUniqId,
-                    };
+                var supportTicketWorkLogCommand = new SupportTicketWorkLogCommand();
+                await supportTicketWorkLogCommand.TicketWorkLog(applicationDbContext, session, cancellationToken,
+                    systemSessionDetails,
+                    request.UserId, "WORK_START", request.TicketId, "WORK_PENDING", "NOT_ASSIGN",
+                    ticketLastActivityStatus, ticketLastActivityType);
 
-                    var supportTicketWorkLogCommand = new SupportTicketWorkLogCommand();
-                    await supportTicketWorkLogCommand.TicketWorkLog(applicationDbContext, session, cancellationToken,
-                        systemSessionDetails,
-                        request.UserId, "WORK_START", request.TicketId, "WORK_PENDING", "NOT_ASSIGN",
-                        ticketLastActivityStatus, ticketLastActivityType);
+                var supportTicketWorkingStatusUpdateCommand = new SupportTicketWorkingStatusUpdateCommand();
+                await supportTicketWorkingStatusUpdateCommand.UpdateTicketStatus(applicationDbContext, session,
+                    cancellationToken, systemSessionDetails,
+                    request.UserId, "WORK_START", request.TicketId);
+                await session.CommitTransactionAsync(cancellationToken);
 
-                    var supportTicketWorkingStatusUpdateCommand = new SupportTicketWorkingStatusUpdateCommand();
-                    await supportTicketWorkingStatusUpdateCommand.UpdateTicketStatus(applicationDbContext, session,
-                        cancellationToken, systemSessionDetails,
-                        request.UserId, "WORK_START", request.TicketId);
-                    await session.CommitTransactionAsync(cancellationToken);
-
-                    return contactBasicInfo;
+                return contactBasicInfo;
                 }
                 else
                 {

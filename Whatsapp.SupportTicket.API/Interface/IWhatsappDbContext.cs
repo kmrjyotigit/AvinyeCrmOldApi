@@ -14,4 +14,6 @@ public interface IWhatsappDbContext
     IMongoCollection<CrmSupportTicketEntity> CrmSupportTicketEntity { get; }
     IMongoCollection<CrmCommunicationSchedule> CrmCommunicationScheduleEntity { get; }
     IMongoCollection<WhatsAppMessageLog> WhatsAppMessageLogEntity { get; }
+    IMongoCollection<MessageWorkflowsEntity> MessageWorkflowsEntity { get; }
+    IMongoCollection<CrmSupportPriorityEntity> CrmSupportPriorityEntity { get; }
 }

@@ -4,6 +4,7 @@
         <TargetFramework>net8.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <PublicSign>false</PublicSign>
     </PropertyGroup>
 
     <ItemGroup>
@@ -54,6 +55,7 @@
 
     <ItemGroup>
       <Content Remove="Endpoints\Communication\**" />
+      <Content Remove="appsettings.Test.json" />
     </ItemGroup>
 
     <ItemGroup>

@@ -17,8 +17,14 @@ namespace Whatsapp.MessageService.API.Endpoints.Message
         [Route("AutoWhatsAppMessaging")]
         public async Task<IActionResult> AutoMessaging([FromBody] MessageRequest obj)
         {
-                    var Response = await messageConfig.MessageRequest(obj);
-                    return Ok(Response);
+            var jsonString = System.Text.Json.JsonSerializer.Serialize(obj);
+            string id = Guid.NewGuid().ToString();
+            System.IO.File.WriteAllText("E:\\WhatsAppLog\\" + id.ToString() + ".json", jsonString);
+            Console.WriteLine("█ WebHook with Post executed. ");
+            var Response = await messageConfig.MessageRequest(obj);
+            return Ok();
+                   
+                    // return Ok(Response);
         }
 
 

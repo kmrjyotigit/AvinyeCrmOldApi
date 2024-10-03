@@ -41,6 +41,10 @@ public class MstSupportActivityStatus
 
 public class MstSupportTicketPriorityes
 {
+    [BsonElement("highPriorityTicketTransfer")] public  string?  HighPriorityTicketTransfer { get; set; }
+    [BsonElement("highPriorityTicketTransferRank")] public  int?  HighPriorityTicketTransferRank { get; set; }
+    [BsonElement("highPriorityTicketTransferDetail")] public  priorityTicketTransferDetail?  HighPriorityTicketTransferDetail { get; set; }
+    [BsonElement("highPriorityTicketTransferStatus")] public  bool?  HighPriorityTicketTransferStatus { get; set; }
     [BsonElement("priorityTicketTransfer")] public  string?  PriorityTicketTransfer { get; set; }
     [BsonElement("priorityTicketTransferRank")] public  int?  PriorityTicketTransferRank { get; set; }
     [BsonElement("priorityTicketTransferDetail")] public  priorityTicketTransferDetail?  PriorityTicketTransferDetail { get; set; }

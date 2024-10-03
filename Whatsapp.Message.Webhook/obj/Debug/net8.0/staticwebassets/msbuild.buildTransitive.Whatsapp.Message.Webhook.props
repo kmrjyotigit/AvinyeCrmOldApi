@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../buildMultiTargeting/Whatsapp.Message.Webhook.props" />
-</Project>

@@ -490,7 +490,8 @@ namespace AvinyeCrm.Support.Persistance
         public IMongoCollection<CrmCommunicationScheduleEntity> CrmCommunicationSchedule { get;  set; }
         public IMongoCollection<CrmSystemAuditLog> CrmSystemAuditLog { get;  set; }
         public IMongoCollection<UserStatusWiseTicketTransferEntity> UserStatusWiseTicketTransfer { get;  set; }
-        public IMongoCollection<CrmSupportTicketUserMappingEntity> CrmSupportTicketUserMapping { get;  set; }
+       public IMongoCollection<CrmSupportTicketUserMappingEntity> CrmSupportTicketUserMapping { get;  set; }
+       public IMongoCollection<CrmSupportPriorityEntity> CrmSupportPriorityEntity { get;  set; }
 
 
         private void InitializeCollections(IMongoDatabase mongoDatabase, MongoDatabaseConnection mongoDatabaseSettings)
@@ -551,6 +552,7 @@ namespace AvinyeCrm.Support.Persistance
             ServiceStop = mongoDatabase.GetCollection<ServiceStopEntity>(mongoDatabaseSettings.ServiceStopCollectionName);
             SpamCommunicationEntity = mongoDatabase.GetCollection<SpamCommunicationEntity>(mongoDatabaseSettings.ServiceStopCollectionName);
             UserTicketWorkLogActivity = mongoDatabase.GetCollection<UserTicketWorkLogActivity>(mongoDatabaseSettings.UserTicketWorkLogActivityCollectionName);
+            CrmSupportPriorityEntity = mongoDatabase.GetCollection<CrmSupportPriorityEntity>(mongoDatabaseSettings.CrmSupportPriorityCollectionName);
 
         }
 

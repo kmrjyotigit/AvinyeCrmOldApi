@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../build/Whatsapp.MessageService.API.props" />
-</Project>

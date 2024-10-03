@@ -17,4 +17,5 @@ public interface ICrMDbContext
     IMongoCollection<ConfigApiDetailEntity> ConfigApiDetailEntity { get; set; }
     IMongoCollection<CrmMstContactBookDetailEntity> CrmContactBookDetailEntity { get; set; }
     IMongoCollection<CrmCommunicationScheduleEntity> CrmCommunicationScheduleEntity { get; set; }
+    IMongoCollection<CrmSupportPriorityEntity> CrmSupportPriorityEntity { get; set; }
 }

@@ -193,8 +193,14 @@ namespace Whatsapp.MessageService.API.Service
 
         public async Task<string> MessageRequest(MessageRequest messageRequest)
         {
+            
             try
             {
+                var filterBuilder = Builders<CrmCommunicationScheduleEntity>.Filter;
+                var deleteFilter = filterBuilder.Eq(x => x.TicketId, messageRequest.TicketId);
+                var deleteResult = await _whatsappDbContext.CrmCommunicationScheduleEntity
+                    .DeleteOneAsync(deleteFilter);
+               
                 var ticketDetail = await _whatsappDbContext.CrmSupportTicket
                     .Find(x => x.TicketId == messageRequest.TicketId)
                     .FirstOrDefaultAsync();
@@ -221,22 +227,27 @@ namespace Whatsapp.MessageService.API.Service
                     .Find(x => x.UserId == ticketDetail.LastActivityById)
                     .Project(x => x.FirstName)
                     .FirstOrDefaultAsync();
-
+              
                 string personName = contactDetail?.OrganizationName ?? contactDetail?.ContactPersonName ?? "User";
-
+               
+              
                 MessageValidation(activityDetail?.WhatsappTemplateId, personName, ticketDetail.UserTicketCode, executiveName,
-                    messageRequest.CommunicationDetail, "", ticketDetail.TicketId);
+                    messageRequest.CommunicationDetail, "", ticketDetail.TicketId,ticketDetail.CreatedOn);
 
                 return "demo";
             }
             catch (Exception e)
             {
+                var filterBuilder = Builders<CrmCommunicationScheduleEntity>.Filter;
+                var deleteFilter = filterBuilder.Eq(x => x.TicketId, messageRequest.TicketId);
+                var deleteResult = await _whatsappDbContext.CrmCommunicationScheduleEntity
+                    .DeleteOneAsync(deleteFilter);
                 Console.WriteLine(e);
                 throw;
             }
         }
 
-        private void MessageValidation(string templateName, string customerName, string ticketNumber, string executiveName, string mobileNo, string phoneNoId, string ticketId)
+        private void MessageValidation(string templateName, string customerName, string ticketNumber, string executiveName, string mobileNo, string phoneNoId, string ticketId,DateTime ticketDateTime)
         {
             if (mobileNo.StartsWith("5"))
             {
@@ -246,27 +257,40 @@ namespace Whatsapp.MessageService.API.Service
             var validPrefixes = new[] { "01", "12", "17", "22" };
             if (!validPrefixes.Any(prefix => mobileNo.StartsWith(prefix)))
             {
-                SendMessage(templateName, customerName, ticketNumber, mobileNo, "", "en", ticketId);
+                SendMessage(templateName, customerName, ticketNumber, mobileNo, "", "en", ticketId,executiveName,ticketDateTime);
             }
         }
 
-        private async Task<string> SendMessage(string templateName, string param1, string param2, string mobileNo, string phoneNoId, string language, string ticketId)
+        private async Task<string> SendMessage(string templateName, string param1, string param2, string mobileNo, string phoneNoId, string language, string ticketId,string executiveName,DateTime ticketDateTime)
         {
            // mobileNo = "7020700069";
             string status = "0";
 
             try
             {
-                var parameters = new List<Parameter>
-                {
-                    new Parameter { type = "text", text = param1 },
-                    new Parameter { type = "text", text = $"{param2} {DateTime.Now:dd MMMM yyyy hh:mm:ss}" },
-                    new Parameter { type = "text", text = "You" }
-                };
-
+                var istTimeZone = TimeZoneInfo.FindSystemTimeZoneById("India Standard Time");
+                var istDateTime = TimeZoneInfo.ConvertTimeFromUtc(ticketDateTime, istTimeZone);
+                var _executiveName = executiveName is "IVR" or "WhatsApp" ? "You" : executiveName;
+                List<Parameter> parameters;
                 if (templateName == "ivr_new_notassigned_1")
                 {
-                    parameters.Add(new Parameter { type = "text", text = "in a while" });
+                    parameters = new List<Parameter>
+                    {
+                        new Parameter { type = "text", text = $"{param2} {istDateTime:MMMM dd yyyy hh:mm:ss}" },
+                        new Parameter { type = "text", text = "shortly"  }
+                    };
+
+                    templateName = "avinya_notassigned_2024";
+                    sendFinancialYearMessage("en", mobileNo);
+                }
+                else
+                {
+                    parameters = new List<Parameter>
+                    {
+                        new Parameter { type = "text", text = param1 },
+                        new Parameter { type = "text", text = $"{param2} {istDateTime:MMMM dd yyyy hh:mm:ss}" },
+                        new Parameter { type = "text", text = _executiveName }
+                    };
                 }
 
                 var template = new Template
@@ -312,6 +336,47 @@ namespace Whatsapp.MessageService.API.Service
 
             return status;
         }
+        
+        public async Task<string> sendFinancialYearMessage(string lanCode,string mobileNo)
+        {
+            try
+            {
+                Language lonn = new Language
+                {
+                    code = lanCode
+                };
+                Template temp = new Template
+                {
+                    name = "creating_new_financial_year",
+                    language = lonn,
+
+                };
+                Root obg = new Root
+                {
+                    messaging_product = "whatsapp",
+                    to = "91" + mobileNo,
+                    type = "template",
+                    template = temp
+                };
+                string _message = Newtonsoft.Json.JsonConvert.SerializeObject(obg);
+                var client = new HttpClient();
+                var request = new HttpRequestMessage(HttpMethod.Post, "https://graph.facebook.com/v19.0/115618011446674/messages");
+                request.Headers.Add("Authorization", "Bearer EAAJgqZBYwo4MBAOCqUS6mB4QLZCO4TuNFAIXRpJuXblGMhZCEcUihj69boNfherrifwNAyPi2WX7K0TXYYTVqrpSt67kHwU6Q9hcLCcZBwBwjgCoPt5zg8gwg76f7dLBVYdfaV4O67ZCGWQPBrRaPJORPZAZAKrA5JyxXeXF4v0iMafA0YZA0nTV");
+
+                var content = new StringContent(_message, null, "application/json");
+                request.Content = content;
+                var response = await client.SendAsync(request);
+                response.EnsureSuccessStatusCode();
+                return "OK";
+            }
+            catch(Exception ex)
+            {
+                return "ERROR";
+            }
+
+
+        }
+        
     }
 
     public class Parameter

@@ -12,4 +12,6 @@ public class MongoDatabaseConnection
     public string CrmSupportTicketCollectionName { get; set; } = null!;
     public string CrmCommunicationScheduleCollectionName { get; set; } = null!;
     public string WhatsAppMessageLogCollectionName { get; set; } = null!;
+    public string MessageWorkflowsCollectionName { get; set; } = null!;
+    public string CrmSupportPriorityCollectionName { get; set; } = null!;
 }

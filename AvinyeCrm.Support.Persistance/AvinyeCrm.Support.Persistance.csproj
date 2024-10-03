@@ -16,6 +16,8 @@
 
     <ItemGroup>
       <Compile Remove="CreateIndexDatabase.cs" />
+      <Compile Remove="WhatsappDbContext.cs" />
+      <Compile Remove="TenantRepository.cs" />
     </ItemGroup>
 
 </Project>

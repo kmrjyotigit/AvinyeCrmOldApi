@@ -32,5 +32,6 @@ public class CrmMstContactBookEntity:BaseEntity
     [BsonElement("last_activity_type_id")] public string? LastActivityTypeId { get; set; }
     [BsonElement("last_activity_datetime")] public  DateTime? LastActivityDateTime { get; set; }
     [BsonElement("last_activity_by_id")] public string? LastActivityById { get; set; }
+    [BsonElement("SpamStatus")] public string? SpamStatus { get; set; }
 
 }

@@ -13,15 +13,15 @@ namespace Ivt.Hangfire.Controllers
         private readonly ICrMDbContext _applicationDbContext = applicationDbContext;
         private readonly IBackgroundJobClient _backgroundJobClient = backgroundJobClient;
 
-        [HttpGet]
-        [Route("RecurringJobsXtremeIVR")]
-        // [Obsolete("Obsolete")]
-        public void RecurringJobsXtremeIvr(ICreateTicketService createTicket,CancellationToken cancellationToken)
-        {
-
-            recurringJobManager.AddOrUpdate("103", () => createTicket.PostCreateIvrTicket(), Cron.MinuteInterval(5));
-            // return "Welcome Kumar";
-        }
+        // [HttpGet]
+        // [Route("RecurringJobsXtremeIVR")]
+        // // [Obsolete("Obsolete")]
+        // public void RecurringJobsXtremeIvr(ICreateTicketService createTicket,CancellationToken cancellationToken)
+        // {
+        //
+        //     recurringJobManager.AddOrUpdate("103", () => createTicket.PostCreateIvrTicket(), Cron.MinuteInterval(5));
+        //     // return "Welcome Kumar";
+        // }
 
         [HttpGet]
         [Route("IVR")]

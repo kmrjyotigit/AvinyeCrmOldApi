@@ -3,7 +3,6 @@
 /Users/Project/Avinyaerp/CRM/Publish/appsettings.json
 /Users/Project/Avinyaerp/CRM/Publish/appsettings.Local.json
 /Users/Project/Avinyaerp/CRM/Publish/appsettings.Production.json
-/Users/Project/Avinyaerp/CRM/Publish/appsettings.Test.json
 /Users/Project/Avinyaerp/CRM/Publish/AvinyeCrm.Support.Api.dll
 /Users/Project/Avinyaerp/CRM/Publish/AvinyeCrm.Support.Api.runtimeconfig.json
 /Users/Project/Avinyaerp/CRM/Publish/AvinyeCrm.Support.Api.pdb

@@ -24,3 +24,29 @@ public class WhatsAppMessageLog
     [BsonElement("contactBookId")] public  string?  ContactBookId { get; set; }
     [BsonElement("messageSource")] public string? MessageSource { get; set; } = "";
 }
+
+
+public class whatsAppMessageLogDetail
+{
+    public string Id { get; set; }
+    public string? metadata_phone_number_id { get; set; }
+    public string? metadata_display_phone_number { get; set; }
+    public string? messages_id { get; set; }
+    public string? messages_from { get; set; }
+    public string? messagestimestamp { get; set; }
+    public string? parent_message_id { get; set; }
+    public string? parent_message_mobile_no { get; set; }
+    public string? message_text_body { get; set; }
+    public string? message_detail { get; set; }
+    public string? messages_type { get; set; }
+    public DateTime dateCreated { get; set; }
+    public int? syancStatus { get; set; } = 0;
+    public DateTime? syancDatetime { get; set; } = null;
+    public string? support_master_global_id { get; set; }
+    public string? sender_reciver_status { get; set; } = "R";
+    public string?user_id { get; set; }
+    public int isDeliver { get; set; } = 0;
+    public int isRead { get; set; } = 0;
+    public string sessionId { get; set; } = "NEW";
+}
+

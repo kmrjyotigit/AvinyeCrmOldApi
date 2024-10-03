@@ -24,8 +24,9 @@ namespace AvinyeCrm.Support.Application
             services.AddAutoMapper(Assembly.GetExecutingAssembly());
             //Registration of fulent validation
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+            //services.AddScoped<TenantDatabaseService>();
             services.AddSingleton<ICacheService, MemoryCacheService>();
-            services.AddTransient<IFileService, FileService>();
+           // services.AddTransient<IFileService, FileService>();
             //Pipeline
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviors<,>));
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnhandledExceptionBehaviour<,>));

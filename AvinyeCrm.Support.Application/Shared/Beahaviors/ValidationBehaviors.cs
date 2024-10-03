@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using MediatR;
 
-namespace AvinyeCrm.Crm.Application.Shared.Beahaviors
+namespace AvinyeCrm.Support.Application.Shared.Beahaviors
 {
     public class ValidationBehaviors<TRequest, TResponse>(IEnumerable<IValidator<TRequest>> validators)
         : IPipelineBehavior<TRequest, TResponse>

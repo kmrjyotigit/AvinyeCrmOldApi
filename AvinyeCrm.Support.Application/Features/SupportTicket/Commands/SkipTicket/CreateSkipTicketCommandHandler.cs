@@ -232,6 +232,7 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.SkipTicket
 {
@@ -279,6 +280,10 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.SkipTick
                     var contactBookDetail = applicationDbContext.CrmMstContactBook
                         .AsQueryable()
                         .FirstOrDefault(x => x.ContactBookId == request.ContactBookId);
+                    var ticketLastStatus =  applicationDbContext.CrmSupportTicket.AsQueryable()
+                        .Where(x => x.TicketId == request.TicketId).Select(x => x.LastActivityTypeId).
+                        FirstOrDefault();
+
 
                     var activityId = await new SupportTicketAddActivityCommand().CreateActivity(
                         applicationDbContext, request.ContactBookId, "CONTACT_ID", request.TicketId,
@@ -307,6 +312,14 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Commands.SkipTick
                         await action();
                     }
 
+                    if (ticketLastStatus == "HIGH_PRIORITY")
+                    {
+                        var supportTicketLastActivityUpdateCommand = new SupportTicketLastActivityUpdateCommand();
+                        await  supportTicketLastActivityUpdateCommand.TicketLastActivity(
+                            applicationDbContext, session, cancellationToken, systemSessionDetails,
+                            request.CreatedBy, activityId, "WORK_PENDING", "HIGH_PRIORITY",
+                            systemSessionDetails.SessionId, request.TicketId);
+                    }
                     await session.CommitTransactionAsync(cancellationToken);
                     return new ApiResponse<string>("", "SAVE", "Ticket created successfully", "SUCCESS");
                 }

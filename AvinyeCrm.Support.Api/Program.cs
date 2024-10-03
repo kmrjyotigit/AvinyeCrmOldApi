@@ -7,6 +7,7 @@ using AvinyeCrm.Support.Api.Middlewares;
 using AvinyeCrm.Support.Api.Services;
 using AvinyeCrm.Support.Api.Swagger;
 using AvinyeCrm.Support.Application;
+using AvinyeCrm.Support.Application.Shared.Interface;
 using AvinyeCrm.Support.Persistance;
 using Exceptionless;
 using Microsoft.AspNetCore.ResponseCompression;
@@ -99,14 +100,14 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddExceptionless();
 
 // Register Current User Service
-
+ // Register IHttpContextAccessor to access request context
 // Add library project reference
 builder.Services.AddApplication();
 
-builder.Services.AddPersistence();
+builder.Services.AddPersistence(builder.Configuration);
 
-builder.Services.Configure<MongoDatabaseConnection>(
-    builder.Configuration.GetSection("mongoDatabaseBase"));
+ builder.Services.Configure<MongoDatabaseConnection>(
+     builder.Configuration.GetSection("mongoDatabaseBase"));
 
 
 
@@ -261,7 +262,7 @@ app.Use(async (context, next) =>
 // Enable IP Rate Limiting Middleware
 app.UseIpRateLimiting();
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 app.UseAuthentication();
 
@@ -288,6 +289,7 @@ app.MapHealthChecks("/health", new HealthCheckOptions()
     AllowCachingResponses = false
 });
 app.UseMiddleware<ErrorHandlerMiddleware>();
+
 app.MapControllers();
 app.UseExceptionless();
 app.Run();

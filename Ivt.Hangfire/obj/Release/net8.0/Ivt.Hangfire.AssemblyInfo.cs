@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ivt.Hangfire")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38b568da824c2dba1d730374a032a5de1afa4b6d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f17f7232ac2432fb6d6e3f09495535dde90a160")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ivt.Hangfire")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ivt.Hangfire")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

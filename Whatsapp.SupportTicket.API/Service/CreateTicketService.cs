@@ -217,31 +217,192 @@
 // }
 
 
+using System.Collections.Concurrent;
 using MongoDB.Driver;
 using Whatsapp.SupportTicket.API.Entity.Ticket;
 using Whatsapp.SupportTicket.API.Interface;
 using Whatsapp.SupportTicket.API.Model;
 using System.Threading.Tasks;
+using FuzzySharp;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace Whatsapp.SupportTicket.API.Service
 {
-    public class CreateTicketService(IWhatsappDbContext whatsappDbContext) : ICreateTicketService
+    public class CreateTicketService(IWhatsappDbContext whatsappDbContext, IMemoryCache cache) : ICreateTicketService
     {
+        private async Task<List<MessageWorkflowsEntity>?> LoadWorkflowsAsync()
+        {
+            try
+            {
+                return await cache.GetOrCreateAsync("WorkflowsCache", async entry =>
+                {
+                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(10);
+                    return await whatsappDbContext.MessageWorkflowsEntity.Find(w => w.IsEnabled).ToListAsync();
+                    // return await _workflowCollection.Find(w => w.IsEnabled).ToListAsync();
+                });
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
+
+        }
+
+        // private async Task<string?> MatchText(string inputText)
+        // {
+        //     try
+        //     {
+        //         var workflows = await LoadWorkflowsAsync();
+        //
+        //         var bestMatch = new ConcurrentDictionary<string, int>();
+        //
+        //         // Parallel fuzzy matching for performance
+        //         if (workflows != null)
+        //             Parallel.ForEach(workflows, workflow =>
+        //             {
+        //                 foreach (var similarity in workflow.Keywords.Select(keyword => Fuzz.Ratio(inputText, keyword)).Where(similarity => similarity > 40))
+        //                 {
+        //                     bestMatch.AddOrUpdate(workflow.Action, similarity, (key, oldValue) => Math.Max(oldValue, similarity));
+        //                 }
+        //             });
+        //
+        //
+        //         // Return the action with the highest similarity score
+        //         return bestMatch.OrderByDescending(kv => kv.Value).Select(kv => kv.Key).FirstOrDefault();
+        //     }
+        //     catch (Exception e)
+        //     {
+        //         Console.WriteLine(e);
+        //         throw;
+        //     }
+        //     // Load workflows from cache or MongoDB
+        //
+        // }
+        private string NormalizeText(string text)
+        {
+            return text.ToLower()
+                .Replace(",", "")
+                .Replace(".", "")
+                .Replace("!", "")
+                .Replace("?", "")
+                .Trim();
+        }
+        private async Task<string?> MatchText(string inputText)
+        {
+            try
+            {
+
+                var workflows = await LoadWorkflowsAsync();
+                var bestMatch = new ConcurrentDictionary<string, double>();
+
+                if (workflows != null)
+                {
+                    Parallel.ForEach(workflows, workflow =>
+                    {
+                        foreach (var keyword in workflow.Keywords)
+                        {
+                            string normalizedInput = NormalizeText(inputText);
+                            string normalizedKeyword = NormalizeText(keyword);
+
+                            double similarity = HybridSimilarity(normalizedInput, normalizedKeyword);
+
+                            if (similarity > 0.5) // Set a similarity threshold (e.g., 50%)
+                            {
+                                bestMatch.AddOrUpdate(workflow.Action, similarity, (key, oldValue) => Math.Max(oldValue, similarity));
+                                break;
+                            }
+                        }
+                    });
+                }
+
+                // Return the action with the highest similarity score
+                return bestMatch.OrderByDescending(kv => kv.Value).Select(kv => kv.Key).FirstOrDefault();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
+        }
+
+        private double JaccardSimilarity(string text1, string text2)
+        {
+            var set1 = new HashSet<string>(text1.Split(' '));
+            var set2 = new HashSet<string>(text2.Split(' '));
+
+            var intersection = set1.Intersect(set2).Count();
+            var union = set1.Union(set2).Count();
+
+            return (double)intersection / union;
+        }
+
+        private double CosineSimilarity(string text1, string text2)
+        {
+            var words1 = text1.Split(' ').GroupBy(w => w).ToDictionary(g => g.Key, g => g.Count());
+            var words2 = text2.Split(' ').GroupBy(w => w).ToDictionary(g => g.Key, g => g.Count());
+
+            var allWords = words1.Keys.Union(words2.Keys);
+            var dotProduct = allWords.Sum(word => (words1.ContainsKey(word) ? words1[word] : 0) * (words2.ContainsKey(word) ? words2[word] : 0));
+            var magnitude1 = Math.Sqrt(words1.Sum(kv => kv.Value * kv.Value));
+            var magnitude2 = Math.Sqrt(words2.Sum(kv => kv.Value * kv.Value));
+
+            return dotProduct / (magnitude1 * magnitude2);
+        }
+
+        private double HybridSimilarity(string text1, string text2)
+        {
+            double jaccard = JaccardSimilarity(text1, text2);
+            double cosine = CosineSimilarity(text1, text2);
+            int fuzzy = Fuzz.TokenSetRatio(text1, text2);
+            // Weighted average
+            return (jaccard * 0.4) + (cosine * 0.4) + (fuzzy / 100.0 * 0.2);
+        }
+
         public async Task<string> GenerateTicket(GenerateTicket item)
         {
+
+            try
+            {
+                var action = await MatchText(item.Message);
+
+                switch (action)
+                {
+                    case "STOP_TICKET":
+                        break;
+                    case "ENQUIRY":
+                        await GenerateTicketAction(item,"ENQUIRY","ENQUIRY");
+                        break;
+                    default:
+                        await GenerateTicketAction(item,"NOT_ASSIGN","NOT_ASSIGN");
+                        break;
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
+
+            // Perform fuzzy matching
+
+            return "Ticket generated successfully.";
+        }
+
+        private async Task<string> GenerateTicketAction(GenerateTicket item,string lastActivitySystemTypeId,string lastActivityTypeId)
+        {
+
             var client = new MongoClient(whatsappDbContext.ConnectionStrings);
             using var session = await client.StartSessionAsync();
             var systemSessionId = session.ServerSession.Id[0].ToString()?.Replace("UuidStandard:", "");
-
             session.StartTransaction();
-
             try
             {
                 var requestMobileNo = FormatMobileNo(item.MobileNo);
                 var contactStatus = await whatsappDbContext.CrmMstContactBookEntity
                     .Find(x => x.CommunicationDetail == requestMobileNo)
                     .FirstOrDefaultAsync();
-
                 var contactBookId = contactStatus?.ContactBookId ?? Guid.NewGuid().ToString();
                 if (contactStatus == null)
                 {
@@ -257,24 +418,81 @@ namespace Whatsapp.SupportTicket.API.Service
                     };
                     await whatsappDbContext.CrmMstContactBookEntity.InsertOneAsync(session, newContact);
                 }
+                var priorityStatus = await GetPriorityStatusAsync(whatsappDbContext, requestMobileNo);
+                if (priorityStatus is { SupportStatus: "ACTIVE" })
+                {
+                    lastActivitySystemTypeId = "HIGH_PRIORITY";
+                    lastActivityTypeId = "HIGH_PRIORITY";
+                }
+
                 // var ticketStatus = whatsappDbContext.CrmSupportTicketEntity.AsQueryable()
                 //     .Where(x => x.ContactBookId == contactBookId && x.TicketStatus != 0)
                 //     .Select(x => new { x.LastActivityTypeId, x.TicketId })
                 //     .FirstOrDefault();
                 var ticketStatus = await whatsappDbContext.CrmSupportTicketEntity
-                    .Find(x => x.ContactBookId == contactBookId && x.LastActivityStatusId != "TICKET_CLOSE"  && x.LastActivityStatusId != "TICKET_SOLVED")
-                    .FirstOrDefaultAsync();
-
-                var ticketId = ticketStatus?.TicketId ?? await CreateNewTicket(session, contactBookId, systemSessionId, requestMobileNo,item.Message);
-                if (ticketStatus != null)
+                    .Find(x => x.ContactBookId == contactBookId && x.LastActivityStatusId != "TICKET_CLOSE" &&
+                               x.LastActivityStatusId != "TICKET_SOLVED")
+                    .ToListAsync();
+                string ticketId = string.Empty;
+                if (ticketStatus.Count == 0)
                 {
-                    if (ticketStatus.LastActivityTypeId != "FOR_AMC")
-                    {
-                        await UpdateTicketActivity(session, ticketId,item.Message,requestMobileNo,contactBookId);
-                    }
+                        ticketId =  await CreateNewTicket(session, contactBookId, systemSessionId,
+                        requestMobileNo, item.Message,lastActivitySystemTypeId, lastActivityTypeId);
+                        await CreateActivity(session, ticketId, contactBookId, systemSessionId, requestMobileNo,
+                            contactStatus?.OrganizationId, contactStatus?.ContactPersonId, contactStatus?.OrganizationName,
+                            contactStatus?.ContactPersonName);
 
                 }
-                await CreateActivity(session, ticketId, contactBookId, systemSessionId, requestMobileNo, contactStatus?.OrganizationId, contactStatus?.ContactPersonId, contactStatus?.OrganizationName, contactStatus?.ContactPersonName);
+                else
+                {
+                    foreach (var ticket in ticketStatus)
+                    {
+                        if (ticket.LastActivityTypeId != "FOR_AMC" || ticket.LastActivityTypeId != "DEVELOPMENT_ISSUE")
+                        {
+                            if (priorityStatus?.SupportStatus != "ACTIVE")
+                            {
+                                await UpdateTicketActivity(session, ticket.TicketId, item.Message,
+                                    requestMobileNo, contactBookId);
+                                await CreateActivity(session, ticket.TicketId, contactBookId, systemSessionId, requestMobileNo,
+                                    contactStatus?.OrganizationId, contactStatus?.ContactPersonId, contactStatus?.OrganizationName,
+                                    contactStatus?.ContactPersonName);
+                            }
+                            else
+                            {
+                                await UpdateTicketActivity(session, ticket.TicketId, item.Message,
+                                    requestMobileNo, contactBookId, "HIGH_PRIORITY", "HIGH_PRIORITY");
+                                await CreateActivity(session, ticket.TicketId, contactBookId, systemSessionId, requestMobileNo,
+                                    contactStatus?.OrganizationId, contactStatus?.ContactPersonId, contactStatus?.OrganizationName,
+                                    contactStatus?.ContactPersonName);
+                            }
+                        }
+                        else
+                        {
+                            var amcTicketStatus = await whatsappDbContext.CrmSupportTicketEntity
+                                .Find(x => x.ContactBookId == contactBookId &&
+                                           x.LastActivityStatusId != "TICKET_CLOSE" &&
+                                           x.LastActivityStatusId != "TICKET_SOLVED" && x.LastActivityTypeId != "FOR_AMC")
+                                .FirstOrDefaultAsync();
+                            if (amcTicketStatus == null)
+                            {
+                                ticketId =  await CreateNewTicket(session, contactBookId, systemSessionId,
+                                    requestMobileNo, item.Message,lastActivitySystemTypeId, lastActivityTypeId);
+                                await CreateActivity(session, ticketId, contactBookId, systemSessionId, requestMobileNo,
+                                    contactStatus?.OrganizationId, contactStatus?.ContactPersonId, contactStatus?.OrganizationName,
+                                    contactStatus?.ContactPersonName);
+                            }
+                            else
+                            {
+                                ticketId= ticket.TicketId;
+                                // await CreateActivity(session, ticket.TicketId, contactBookId, systemSessionId, requestMobileNo,
+                                //     contactStatus?.OrganizationId, contactStatus?.ContactPersonId, contactStatus?.OrganizationName,
+                                //     contactStatus?.ContactPersonName);
+                            }
+                        }
+                    }
+                }
+
+               
 
                 await session.CommitTransactionAsync();
                 return "Ticket generated successfully.";
@@ -296,10 +514,13 @@ namespace Whatsapp.SupportTicket.API.Service
             };
         }
 
-        private async Task<string> CreateNewTicket(IClientSessionHandle session, string contactBookId, string systemSessionId, string requestMobileNo,string message)
+        private async Task<string> CreateNewTicket(IClientSessionHandle session, string contactBookId,
+            string systemSessionId, string requestMobileNo, string message,string lastActivitySystemTypeId,string lastActivityTypeId)
         {
             var ticketPrefix = await whatsappDbContext.CrmSupportPrefixEntity.Find(_ => true).FirstOrDefaultAsync();
-            var ticketNo = ticketPrefix != null ? $"{ticketPrefix.TicketPrefix}{ticketPrefix.TicketNo + 1}" : string.Empty;
+            var ticketNo = ticketPrefix != null
+                ? $"{ticketPrefix.TicketPrefix}{ticketPrefix.TicketNo + 1}"
+                : string.Empty;
 
             var filterPrefix = Builders<CrmSupportPrefixEntity>.Filter.Eq(x => x.TicketPrefix, "XST-");
             var updatePrefix = Builders<CrmSupportPrefixEntity>.Update.Set(x => x.TicketNo, ticketPrefix?.TicketNo + 1);
@@ -316,8 +537,10 @@ namespace Whatsapp.SupportTicket.API.Service
                 TicketCreateById = "e7a1a805-73ca-4254-aea9-54fdsdf35364",
                 LastActivitySystemStatusId = "WORK_PENDING",
                 LastActivityStatusId = "WORK_PENDING",
-                LastActivitySystemTypeId = "NOT_ASSIGN",
-                LastActivityTypeId = "NOT_ASSIGN",
+                // LastActivitySystemTypeId = "NOT_ASSIGN",
+                // LastActivityTypeId = "NOT_ASSIGN",
+                 LastActivitySystemTypeId = lastActivitySystemTypeId,
+                 LastActivityTypeId = lastActivityTypeId,
                 LastActivityDateTime = DateTime.Now,
                 LastActivityById = "e7a1a805-73ca-4254-aea9-54fdsdf35364",
                 ContactBookId = contactBookId,
@@ -333,19 +556,19 @@ namespace Whatsapp.SupportTicket.API.Service
                 TicketOwner = null,
                 TicketTransferReferenceId = null,
                 WhatsAppMessage = message,
-                IndexDateTime=DateTime.Now,
+                IndexDateTime = DateTime.Now,
             };
             await whatsappDbContext.CrmSupportTicketEntity.InsertOneAsync(session, newTicket);
             WhatsAppMessageLog whatsAppMessageLog = new WhatsAppMessageLog
             {
-                MessageLogId =Guid.NewGuid().ToString(),
+                MessageLogId = Guid.NewGuid().ToString(),
                 TicketId = ticketId,
                 MessageFrom = requestMobileNo,
-                PhoneNoId="1234567890",
+                PhoneNoId = "1234567890",
                 ParentMessageId = null,
                 MessageType = "TEXT",
                 MessageText = message,
-                UserId="e7a1a805-73ca-4254-aea9-54fdsdf35364",
+                UserId = "e7a1a805-73ca-4254-aea9-54fdsdf35364",
                 ContactBookId = contactBookId,
             };
             await whatsappDbContext.WhatsAppMessageLogEntity.InsertOneAsync(session, whatsAppMessageLog);
@@ -355,51 +578,53 @@ namespace Whatsapp.SupportTicket.API.Service
             return ticketId;
         }
 
-        private async Task UpdateTicketActivity(IClientSessionHandle session, string ticketId,string message,string requestMobileNo,string contactBookId)
+        private async Task UpdateTicketActivity(IClientSessionHandle session, string ticketId, string message,
+            string requestMobileNo, string contactBookId,string LastActivitySystemTypeId="NOT_ASSIGN",string LastActivityTypeId="NOT_ASSIGN")
         {
             try
             {
 
 
-            var filterTicket = Builders<CrmSupportTicketEntity>.Filter.Eq(x => x.TicketId, ticketId);
-            var updateTicketActivity = Builders<CrmSupportTicketEntity>.Update
-                .Set(x => x.LastActivityById, "e7a1a805-73ca-4254-aea9-54fdsdf35364")
-                .Set(x => x.LastActivitySystemStatusId, "WORK_PENDING")
-                .Set(x => x.LastActivityStatusId, "WORK_PENDING")
-                .Set(x => x.LastActivitySystemTypeId, "NOT_ASSIGN")
-                .Set(x => x.LastActivityTypeId, "NOT_ASSIGN")
-                .Set(x=>x.WhatsAppMessage,message)
-                .Set(x=>x.IndexDateTime,DateTime.Now)
-                .Set(x => x.LastActivityDateTime, DateTime.Now);
-            await whatsappDbContext.CrmSupportTicketEntity.UpdateOneAsync(session, filterTicket, updateTicketActivity);
+                var filterTicket = Builders<CrmSupportTicketEntity>.Filter.Eq(x => x.TicketId, ticketId);
+                var updateTicketActivity = Builders<CrmSupportTicketEntity>.Update
+                    .Set(x => x.LastActivityById, "e7a1a805-73ca-4254-aea9-54fdsdf35364")
+                    .Set(x => x.LastActivitySystemStatusId, "WORK_PENDING")
+                    .Set(x => x.LastActivityStatusId, "WORK_PENDING")
+                    .Set(x => x.LastActivitySystemTypeId, LastActivitySystemTypeId)
+                    .Set(x => x.LastActivityTypeId, LastActivityTypeId)
+                    .Set(x => x.WhatsAppMessage, message)
+                    .Set(x => x.IndexDateTime, DateTime.Now)
+                    .Set(x => x.LastActivityDateTime, DateTime.Now);
+                await whatsappDbContext.CrmSupportTicketEntity.UpdateOneAsync(session, filterTicket,
+                    updateTicketActivity);
 
-            // var parentMessageId = whatsappDbContext.WhatsAppMessageLogEntity.AsQueryable()
-            //     .Where(x => x.MessageFrom == requestMobileNo && x.TicketId == ticketId).Select(x => x.MessageLogId)
-            //     .FirstOrDefault()!.OrderDescending();
-            var parentMessageId = whatsappDbContext.WhatsAppMessageLogEntity
-                .AsQueryable()
-                .Where(x => x.MessageFrom == requestMobileNo && x.TicketId == ticketId)
-                .OrderByDescending(x => x.MessageLogId) // Ensure you get the latest message first
-                .Select(x => x.MessageLogId)
-                .FirstOrDefault();
-            // if (parentMessageId != null)
-            // {
-            //
-            // }
-            WhatsAppMessageLog whatsAppMessageLog = new WhatsAppMessageLog
-            {
-                MessageLogId =Guid.NewGuid().ToString(),
-                TicketId = ticketId,
-                MessageFrom = requestMobileNo,
-                PhoneNoId="1234567890",
-                ParentMessageId = parentMessageId?.ToString(),
-                MessageType = "TEXT",
-                MessageText = message,
-                UserId="e7a1a805-73ca-4254-aea9-54fdsdf35364",
-                ContactBookId = contactBookId,
-                MessageSource = "CUSTOMER"
-            };
-            await whatsappDbContext.WhatsAppMessageLogEntity.InsertOneAsync(session, whatsAppMessageLog);
+                // var parentMessageId = whatsappDbContext.WhatsAppMessageLogEntity.AsQueryable()
+                //     .Where(x => x.MessageFrom == requestMobileNo && x.TicketId == ticketId).Select(x => x.MessageLogId)
+                //     .FirstOrDefault()!.OrderDescending();
+                var parentMessageId = whatsappDbContext.WhatsAppMessageLogEntity
+                    .AsQueryable()
+                    .Where(x => x.MessageFrom == requestMobileNo && x.TicketId == ticketId)
+                    .OrderByDescending(x => x.MessageLogId) // Ensure you get the latest message first
+                    .Select(x => x.MessageLogId)
+                    .FirstOrDefault();
+                // if (parentMessageId != null)
+                // {
+                //
+                // }
+                WhatsAppMessageLog whatsAppMessageLog = new WhatsAppMessageLog
+                {
+                    MessageLogId = Guid.NewGuid().ToString(),
+                    TicketId = ticketId,
+                    MessageFrom = requestMobileNo,
+                    PhoneNoId = "1234567890",
+                    ParentMessageId = parentMessageId?.ToString(),
+                    MessageType = "TEXT",
+                    MessageText = message,
+                    UserId = "e7a1a805-73ca-4254-aea9-54fdsdf35364",
+                    ContactBookId = contactBookId,
+                    MessageSource = "CUSTOMER"
+                };
+                await whatsappDbContext.WhatsAppMessageLogEntity.InsertOneAsync(session, whatsAppMessageLog);
             }
             catch (Exception e)
             {
@@ -409,7 +634,9 @@ namespace Whatsapp.SupportTicket.API.Service
 
         }
 
-        private async Task CreateActivity(IClientSessionHandle session, string ticketId, string contactBookId, string systemSessionId, string requestMobileNo, string organizationId, string contactPersonId, string organizationName, string contactPersonName)
+        private async Task CreateActivity(IClientSessionHandle session, string ticketId, string contactBookId,
+            string systemSessionId, string requestMobileNo, string organizationId, string contactPersonId,
+            string organizationName, string contactPersonName)
         {
             var activityId = Guid.NewGuid().ToString();
             var newActivity = new CrmActivityEntity
@@ -467,8 +694,83 @@ namespace Whatsapp.SupportTicket.API.Service
             };
             await whatsappDbContext.CrmCommunicationScheduleEntity.InsertOneAsync(session, newCommunicationSchedule);
             var filterTicket = Builders<CrmSupportTicketEntity>.Filter.Eq(x => x.TicketId, ticketId);
-            var updateTicketActivity = Builders<CrmSupportTicketEntity>.Update.Set(x => x.LastActivityReferenceId, activityId);
+            var updateTicketActivity =
+                Builders<CrmSupportTicketEntity>.Update.Set(x => x.LastActivityReferenceId, activityId);
             await whatsappDbContext.CrmSupportTicketEntity.UpdateOneAsync(session, filterTicket, updateTicketActivity);
         }
+
+        private async Task<CrmSupportPriorityEntity?> GetPriorityStatusAsync(IWhatsappDbContext whatsappDbContext, string requestMobileNo)
+        {
+            try
+            {
+                return await whatsappDbContext.CrmSupportPriorityEntity
+                    .Find(x => x.MobileNo == requestMobileNo && x.PrioritySupportStartDateTime <= DateTime.Now && x.PrioritySupportEndDateTime >= DateTime.Now && x.SupportStatus == "ACTIVE")
+                    .FirstOrDefaultAsync();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
+
+        }
+         private async Task ClosedTicket(IClientSessionHandle session, string mobileNo, CancellationToken cancellationToken)
+        {
+
+
+            // var supportTicketDetail = whatsappDbContext.CrmSupportTicketEntity.AsQueryable()
+            //     .Where(x => x.TicketId == request.TicketId)
+            //     .Select(x => new { x.TicketCurrentWorkingDateTimeStart, x.SupportDuration })
+            //     .OrderByDescending(x => x.TicketCurrentWorkingDateTimeStart)
+            //     .FirstOrDefault();
+            //
+            // var activityStatusManage = new ActivityStatusManage();
+            // var supportTicketLastActivityUpdateCommand = new SupportTicketLastActivityUpdateCommand();
+            // var ticketDetail = applicationDbContext.CrmSupportTicketIssue.AsQueryable()
+            //     .Where(x => x.TicketId == request.TicketId);
+            // string ticketActivityStatusId = string.Empty;
+            //
+            //     ticketActivityStatusId= activityStatusManage.SystemStatusActivityStatusCreateAccordingToActivityTypeWithProblem(request.TicketId,
+            //          applicationDbContext);
+            //     // if (!string.IsNullOrEmpty(ticketActivityStatusId))
+            //     // {
+            //     //
+            //     // }
+            //     if (!string.IsNullOrEmpty(ticketActivityStatusId))
+            //     {
+            //         await supportTicketLastActivityUpdateCommand.TicketLastSystemActivity(applicationDbContext, session,
+            //             cancellationToken, systemSessionDetails,
+            //             ticketActivityStatusId, systemSessionDetails.SessionId, request.TicketId);
+            //     }
+            //
+            //     var filterTicket = Builders<CrmSupportTicketEntity>.Filter.Where(x => x.TicketId == request.TicketId);
+            // var updateTicket = Builders<CrmSupportTicketEntity>.Update
+            //     .Set(x => x.TicketCurrentWorkingDateTimeEnd, DateTime.Now)
+            //     .Set(x => x.TicketCurrentWorkingStatus, null);
+            // await applicationDbContext.CrmSupportTicket.UpdateOneAsync(session, filterTicket, updateTicket, cancellationToken: cancellationToken);
+            // var filterTicketLog = Builders<CrmSupportTicketLog>.Filter.Where(x => x.TicketId == request.TicketId && x.UserId == request.UserId);
+            // var updateTicketLog = Builders<CrmSupportTicketLog>.Update.Set(x => x.ActivityEndTme, DateTime.Now);
+            // await applicationDbContext.CrmSupportTicketLog.UpdateOneAsync(session, filterTicketLog, updateTicketLog, cancellationToken: cancellationToken);
+            // await SendMessageRequest(request, session, cancellationToken);
+            // var workLogCommand = new SupportTicketWorkLogCommand();
+            // await workLogCommand.TicketWorkLog(
+            //     applicationDbContext, session, cancellationToken, systemSessionDetails,
+            //     request.UserId, "WORK_END", request.TicketId, "WORK_END",
+            //     "TICKET_CLOSED", "WORK_END", "TICKET_CLOSED");
+            // var statusUpdateCommand = new SupportTicketWorkingStatusUpdateCommand();
+            // await statusUpdateCommand.UpdateTicketStatus(
+            //     applicationDbContext, session, cancellationToken, systemSessionDetails,
+            //     request.UserId, "WORK_END", request.TicketId);
+            // var userMappingCommand = new SupportTicketUserMappingCommand();
+            // await userMappingCommand.CreateTicketMapping(
+            //     applicationDbContext, session, cancellationToken, systemSessionDetails,
+            //     request.TicketId, request.UserId, "SELF_TRANSFER", "", request.UserId, "NORMAL",
+            //     await GetActivityStatus(request.TicketId), await GetActivityType(request.TicketId), "SELF_TRANSFER", "");
+            // await new SupportTicketUserWorkLogCommand().SupportTicketUserWorkLogTicketActivity(applicationDbContext,session,cancellationToken,systemSessionDetails,request.WorkLogUniqId,request.TicketId,"WORK_END","WORK_END","CLOSE_ACTIVITY","","","","","");
+        }
+
+
+
     }
 }
+

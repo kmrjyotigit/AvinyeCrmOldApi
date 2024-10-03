@@ -37,37 +37,43 @@ internal class AllOrganizationQueryHandler(
     }
     private async Task<List<ServiceStopDto>> FetchDataFromDb(AllServiceStopQuery request, CancellationToken cancellationToken)
     {
-
-        var serviceStops = await applicationDbContext.ServiceStop
-            .Find(Builders<ServiceStopEntity>.Filter.Empty)
-            .ToListAsync(cancellationToken);
-        var organizations = await applicationDbContext.CrmMstOrganization
-            .Find(Builders<CrmMstOrganizationEntity>.Filter.Empty)
-            .ToListAsync(cancellationToken);
-        var users = await applicationDbContext.MstSystemUser
-            .Find(Builders<MstSystemUserEntity>.Filter.Empty)
-            .ToListAsync(cancellationToken);
-        var query = from serviceStop in serviceStops
-             join organization in organizations on serviceStop.OrganizationId equals organization.OrganizationId into orgDetail
-             from org in orgDetail.DefaultIfEmpty()
-             join user in users on serviceStop.ServiceStopBy equals user.UserId into userDetail
-             from userInfo in userDetail.DefaultIfEmpty()
-            select new ServiceStopDto
-            {
-                ServiceStopLogId = serviceStop.ServiceStopLogId,
-                ServiceStopBy=userInfo.FirstName,
-                ServiceStopDate=serviceStop.ServiceStopDate,
-                ServiceStopReason = serviceStop.ServiceStopReason.Replace("_"," "),
-                ServiceStopRemarks=serviceStop.ServiceStopRemarks,
-                IsActive =serviceStop.IsActive == 1 ? "Active" : "Deactive",
-                OrganizationName=org.OrganizationName,
-            };
-        _count = query.Count();
-        var contactBooks = query
-            .Skip((request.PageNumber - 1) * request.PageSize)
-            .Take(request.PageSize)
-            .ToList();
-        return contactBooks;
+        try
+        {
+            var serviceStops = await applicationDbContext.ServiceStop
+                .Find(Builders<ServiceStopEntity>.Filter.Empty)
+                .ToListAsync(cancellationToken);
+            var organizations = await applicationDbContext.CrmMstOrganization
+                .Find(Builders<CrmMstOrganizationEntity>.Filter.Empty)
+                .ToListAsync(cancellationToken);
+            var users = await applicationDbContext.MstSystemUser
+                .Find(Builders<MstSystemUserEntity>.Filter.Empty)
+                .ToListAsync(cancellationToken);
+            var query = from serviceStop in serviceStops
+                join organization in organizations on serviceStop.OrganizationId equals organization.OrganizationId into orgDetail
+                from org in orgDetail.DefaultIfEmpty()
+                join user in users on serviceStop.ServiceStopBy equals user.UserId into userDetail
+                from userInfo in userDetail.DefaultIfEmpty()
+                select new ServiceStopDto
+                {
+                    ServiceStopLogId =!string.IsNullOrEmpty(serviceStop?.ServiceStopLogId) ? serviceStop.ServiceStopLogId : null,
+                    ServiceStopBy=!string.IsNullOrEmpty(userInfo?.FirstName) ? userInfo.FirstName : null,
+                     ServiceStopDate=serviceStop.ServiceStopDate,
+                    ServiceStopReason =!string.IsNullOrEmpty(serviceStop?.ServiceStopReason) ? serviceStop.ServiceStopReason.Replace("_"," ") : null,
+                    ServiceStopRemarks=!string.IsNullOrEmpty(serviceStop.ServiceStopRemarks) ? serviceStop.ServiceStopRemarks : null,
+                     IsActive =serviceStop.IsActive == 1 ? "Active" : "Deactive",
+                     OrganizationName=org != null && org.OrganizationName != "" ? org.OrganizationName : null,   
+                };
+            _count = query.Count();
+            var contactBooks = query
+                .Skip((request.PageNumber - 1) * request.PageSize)
+                .Take(request.PageSize)
+                .ToList();
+            return contactBooks;
+        }
+        catch (Exception ex)
+        {
+            return new List<ServiceStopDto>();
+        }
     }
     private async Task<PaginatedList<ServiceStopDto>> PaginateData(List<ServiceStopDto> contactBooks, int pageNumber, int pageSize, CancellationToken cancellationToken)
     {

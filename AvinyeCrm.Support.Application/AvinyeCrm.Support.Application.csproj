@@ -49,6 +49,8 @@
       <Compile Remove="Features\Utility\Commands\SupportTicketWorkLog\SupportTicketWorkLogUtility.cs" />
       <Compile Remove="Features\Master\Inventory\**" />
       <Compile Remove="Features\Management\SpamCommunication\**" />
+      <Compile Remove="Shared\Interface\ITenantRepository.cs" />
+      <Compile Remove="Shared\Interface\IFileService.cs" />
     </ItemGroup>
 
     <ItemGroup>
@@ -72,6 +74,9 @@
     <ItemGroup>
       <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions">
         <HintPath>..\..\..\..\..\..\..\usr\local\share\dotnet\shared\Microsoft.AspNetCore.App\8.0.3\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+      </Reference>
+      <Reference Include="Microsoft.AspNetCore.Http.Abstractions">
+        <HintPath>..\..\..\..\..\..\..\usr\local\share\dotnet\shared\Microsoft.AspNetCore.App\8.0.3\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
       </Reference>
       <Reference Include="Microsoft.AspNetCore.Http.Features">
         <HintPath>..\..\..\..\..\..\..\usr\local\share\dotnet\shared\Microsoft.AspNetCore.App\8.0.3\Microsoft.AspNetCore.Http.Features.dll</HintPath>

@@ -12,5 +12,7 @@ public class WhatsAppMessageDetailDto
     public string? MessageType { get; set; }
     [JsonPropertyName("messageSource")]
     public string?MessageSource { get; set; }
+    [JsonPropertyName("messageFrom")]
+    public string?MessageFrom { get; set; }
 
 }

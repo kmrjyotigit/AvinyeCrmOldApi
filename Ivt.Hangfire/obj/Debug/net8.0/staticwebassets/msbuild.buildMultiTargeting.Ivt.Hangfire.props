@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../build/Ivt.Hangfire.props" />
-</Project>

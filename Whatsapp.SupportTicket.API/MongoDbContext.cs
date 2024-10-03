@@ -34,6 +34,10 @@ public class WhatsappDbContext : IWhatsappDbContext
             mongoDatabaseSetting.Value.CrmCommunicationScheduleCollectionName);
         WhatsAppMessageLogEntity = mongoDatabase.GetCollection<WhatsAppMessageLog>(
             mongoDatabaseSetting.Value.WhatsAppMessageLogCollectionName);
+        MessageWorkflowsEntity = mongoDatabase.GetCollection<MessageWorkflowsEntity>(
+            mongoDatabaseSetting.Value.MessageWorkflowsCollectionName);
+        CrmSupportPriorityEntity = mongoDatabase.GetCollection<CrmSupportPriorityEntity>(
+            mongoDatabaseSetting.Value.CrmSupportPriorityCollectionName);
     }
     public string ConnectionStrings { get; set; }
     public IMongoCollection<CrmActivityEntity> CrmActivityEntity { get; }
@@ -44,5 +48,7 @@ public class WhatsappDbContext : IWhatsappDbContext
     public IMongoCollection<CrmSupportTicketEntity> CrmSupportTicketEntity { get; }
     public IMongoCollection<CrmCommunicationSchedule> CrmCommunicationScheduleEntity { get; }
     public IMongoCollection<WhatsAppMessageLog> WhatsAppMessageLogEntity { get; }
+    public IMongoCollection<MessageWorkflowsEntity> MessageWorkflowsEntity { get; }
+    public IMongoCollection<CrmSupportPriorityEntity> CrmSupportPriorityEntity { get; }
 }
 

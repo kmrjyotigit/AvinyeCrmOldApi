@@ -1305,19 +1305,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/kmrjyoti/.nuget/packages/": {}
+    "/Users/kumarjyoti/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/Whatsapp.SupportTicket.API.csproj",
+      "projectUniqueName": "/Users/kumarjyoti/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/Whatsapp.SupportTicket.API.csproj",
       "projectName": "Whatsapp.SupportTicket.API",
-      "projectPath": "/Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/Whatsapp.SupportTicket.API.csproj",
-      "packagesPath": "/Users/kmrjyoti/.nuget/packages/",
-      "outputPath": "/Users/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/obj/",
+      "projectPath": "/Users/kumarjyoti/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/Whatsapp.SupportTicket.API.csproj",
+      "packagesPath": "/Users/kumarjyoti/.nuget/packages/",
+      "outputPath": "/Users/kumarjyoti/Project/Avinyaerp/CRM/Version1/API/Whatsapp.SupportTicket.API/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/kmrjyoti/.nuget/NuGet/NuGet.Config"
+        "/Users/kumarjyoti/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -1341,7 +1341,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.100"
     },
     "frameworks": {
       "net8.0": {
@@ -1391,7 +1392,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.203/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.101/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

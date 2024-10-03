@@ -107,7 +107,7 @@ internal class GetSupportLiveTicketQueryHandler(
     var pagedResult = query
         .Skip((request.PageNumber - 1) * request.PageSize)
         .Take(request.PageSize)
-        .ToList();
+        .ToList().OrderByDescending(x => x.TicketLastActivityDate) ;
 
     return await pagedResult.AsQueryable()
         .PaginatedListAsync(request.PageNumber, request.PageSize, 0, cancellationToken);

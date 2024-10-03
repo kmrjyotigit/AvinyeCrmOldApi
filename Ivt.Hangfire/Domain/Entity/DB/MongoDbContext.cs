@@ -52,24 +52,17 @@ public class CrmDbContext : ICrMDbContext
         // var contactBookContactNoOptions = new CreateIndexOptions { Unique = true };
         // var contactBookContactNoModel = new CreateIndexModel<CrmMstContactBookEntity>(indexKeyContactBookContactNoDefinition, contactBookContactNoOptions);
         // CrmMstContactBookEntity.Indexes.CreateOne(contactBookContactNoModel);
-
         CrmIvrApiLogDataEntity = mongoDatabase.GetCollection<CrmIvrApiLogDataEntity>(
             mongoDatabaseSetting.Value.CrmIvrApiLogEntityCollectionName);
-
         ConfigApiDetailEntity = mongoDatabase.GetCollection<ConfigApiDetailEntity>(
             mongoDatabaseSetting.Value.ConfigApiDetailEntityCollectionName);
         CrmContactBookDetailEntity = mongoDatabase.GetCollection<CrmMstContactBookDetailEntity>(
             mongoDatabaseSetting.Value.CrmMstContactBookDetailEntityCollectionName);
         CrmCommunicationScheduleEntity = mongoDatabase.GetCollection<CrmCommunicationScheduleEntity>(
             mongoDatabaseSetting.Value.CrmCommunicationScheduleEntityCollectionName);
-
-
-
-
-
-
+        CrmSupportPriorityEntity = mongoDatabase.GetCollection<CrmSupportPriorityEntity>(
+            mongoDatabaseSetting.Value.CrmSupportPriorityEntityCollectionName);
     }
-
     public string ConnectionStrings { get; set; }
     public IMongoCollection<CrmActivityEntity> CrmActivityEntity { get; }
     public IMongoCollection<CrmCommunicationEntity> CrmCommunicationEntity { get; set; }
@@ -80,5 +73,6 @@ public class CrmDbContext : ICrMDbContext
     public IMongoCollection<ConfigApiDetailEntity> ConfigApiDetailEntity { get; set; }
     public IMongoCollection<CrmMstContactBookDetailEntity> CrmContactBookDetailEntity { get; set; }
     public IMongoCollection<CrmCommunicationScheduleEntity> CrmCommunicationScheduleEntity { get; set; }
+    public IMongoCollection<CrmSupportPriorityEntity> CrmSupportPriorityEntity { get; set; }
 }
 

@@ -23,5 +23,4 @@ public class CrmMstContactBookDetailEntity:BaseEntity
     [BsonElement("contact_priority_status")] public  string?  ContactPriorityStatus { get; set; }
     [BsonElement("contact_last_shorting_order")] public  string?  ContactLastShortingOrder { get; set; }
     [BsonElement("last_activity_date")] public  DateTime?  LastActivityDate { get; set; }
-
 }

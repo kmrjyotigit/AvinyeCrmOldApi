@@ -68,4 +68,5 @@ public interface ICrMDbContext
     IMongoCollection<ServiceStopEntity> ServiceStop { get; set; }
     IMongoCollection<SpamCommunicationEntity> SpamCommunicationEntity { get; set; }
     IMongoCollection<UserTicketWorkLogActivity> UserTicketWorkLogActivity { get; set; }
+    IMongoCollection<CrmSupportPriorityEntity> CrmSupportPriorityEntity { get; set; }
 }

@@ -21,6 +21,7 @@ builder.Services.AddScoped<ICreateTicketService, CreateTicketService>();
 builder.Services.AddScoped<IWhatsappDbContext, WhatsappDbContext>();
 builder.Services.Configure<MongoDatabaseConnection>(
     builder.Configuration.GetSection("mongoDatabaseBase"));
+builder.Services.AddMemoryCache();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -1196,7 +1196,16 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
         .Where(x => x.UserId == createdBy)
         .Select(x => x.SupportActivityStatuss)
         .FirstOrDefault();
+    if (ticketPriorities?.HighPriorityTicketTransferStatus == true)
+    {
+        // Logic for "TICKET_TRANSFER" can be added here if needed
+        string? ticketId = GetHighPriority( "HIGH_PRIORITY", sessionId);
 
+        if (!string.IsNullOrEmpty(ticketId))
+        {
+            return ticketId;
+        }
+    }
     if (ticketPriorities?.PriorityTicketTransferStatus == true)
     {
         // Logic for "TICKET_TRANSFER" can be added here if needed
@@ -1318,7 +1327,9 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
                                 x.LastActivitySessionId != sessionId &&
                                 (x.LastActivitySystemStatusId != "TICKET_CLOSE" && x.LastActivitySystemStatusId != "TICKET_SOLVED"))
                     // .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
-                    .OrderBy(x => new {  x.IndexDateTime })
+                    // .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
+                    // .OrderBy(x => new {  x.IndexDateTime })
+                    .OrderBy(x => new {  x.TicketCreateDate })
                     .Select(x => x.TicketId)
                     .FirstOrDefault();
 
@@ -1330,7 +1341,8 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
                                     x.TicketCurrentWorkingStatus != "WORKING" &&
                                     x.LastActivitySessionId != sessionId &&
                                     (x.LastActivitySystemStatusId != "TICKET_CLOSE" && x.LastActivitySystemStatusId != "TICKET_SOLVED"))
-                        .OrderBy(x => new {  x.IndexDateTime })
+                       // .OrderBy(x => new {  x.IndexDateTime })
+                        .OrderBy(x => new {  x.TicketCreateDate })
                         // .OrderBy(x => new { x.LastActivityTypeId, x.LastActivityDateTime })
                         .Select(x => x.TicketId)
                         .FirstOrDefault();
@@ -1377,6 +1389,16 @@ namespace AvinyeCrm.Support.Application.Features.SupportTicket.Queries.AutoTicke
                          .Select(x => x.TicketId)
                          .FirstOrDefault();
              }
+            private string? GetHighPriority( string transferSystemCode, string sessionId)
+            {
+                return context.CrmSupportTicket
+                    .AsQueryable()
+                    .Where(x =>  x.LastActivitySystemTypeId == transferSystemCode || x.LastActivityTypeId == transferSystemCode).
+                    Where(x=> x.LastActivitySystemStatusId!="TICKET_CLOSE" || x.LastActivitySystemStatusId!="TICKET_SOLVED" )
+                    .Where(x=>x.TicketCurrentWorkingStatus != "WORKING")
+                    .Select(x => x.TicketId)
+                    .FirstOrDefault();
+            }
         }
     }
 }

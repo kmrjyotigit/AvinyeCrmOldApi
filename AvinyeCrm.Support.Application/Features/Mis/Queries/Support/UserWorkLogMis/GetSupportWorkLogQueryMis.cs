@@ -1680,7 +1680,7 @@ var workLogDtos = orderedUserWorkLogs.Select(userWorkLog =>
     var contact = contacts.FirstOrDefault(c => c.ContactId == supportTicket?.ContactPersonId);
     var organization = organizations.FirstOrDefault(o => o.OrganizationId == supportTicket?.OrganizationId);
     var supportActivity = supportActivities.FirstOrDefault(a => a.TicketId == userWorkLog.TicketId
-        && a.ActivityId == (userWorkLog.ActivityDetail?.FirstOrDefault()?.ActivityActivityId ?? Guid.Empty.ToString()));
+        && a.LastActivityTypeId == (userWorkLog.ActivityDetail?.FirstOrDefault()?.ActivityActivityId ?? Guid.Empty.ToString()));
 
     return new WorkLogDto
     {

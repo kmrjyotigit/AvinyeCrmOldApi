@@ -4,6 +4,8 @@ public class MongoDatabaseConnection
 {
     public string ConnectionString { get; set; } = null!;
     public string DatabaseName { get; set; } = null!;
+    public string WhatsappDatabaseName { get; set; } = null!;
+    //public string WhatsappMessageLogCollectionName { get; set; } = null!;
     public string MstBudgetCollectionName { get; set; } = null!;
     public string MstMstBusinessTradeCollectionName { get; set; } = null!;
      public string MstMstBusinessTypeCollectionName { get; set; } = null!;
@@ -58,4 +60,7 @@ public class MongoDatabaseConnection
      public string ServiceStopCollectionName { get; set; } = null!;
      public string SpamCommunicationCollectionName { get; set; } = null!;
      public string UserTicketWorkLogActivityCollectionName { get; set; } = null!;
+     public string SomeEntityCollectionName { get; set; } = null!;
+     public string CrmSupportPriorityCollectionName { get; set; } = null!;
+
 }
